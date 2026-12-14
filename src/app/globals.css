@@ -277,3 +277,22 @@ button:disabled { cursor: default; }
   .encomendas-pausa { display: none !important; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* Cardápio sazonal, independente do carrinho da loja. */
+.natal-atalho { display: block; width: fit-content; margin-top: 14px; }
+.natal { background: var(--berinjela); color: var(--massa); scroll-margin-top: 72px; }
+.natal .titulo-grande { color: inherit; }
+.natal :focus-visible { outline-color: var(--massa); }
+.natal-prazo { max-width: 52ch; margin: 12px 0 26px; }
+.natal-grade { display: grid; gap: 18px; }
+.natal-produto { display: grid; align-items: start; border: 1px solid #f3e5d369; min-width: 0; }
+.natal-produto > img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 65%; }
+.natal-descricao { display: grid; gap: 10px; padding: clamp(18px, 3vw, 34px); }
+.natal-descricao h3 { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.1; }
+.natal-descricao dt { font-weight: 700; margin-top: 8px; }
+.natal-descricao dd { margin: 0; }
+.natal-descricao .link-claro { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; margin-top: 6px; }
+@media (min-width: 768px) {
+  .natal-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .natal-destaque { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+}
