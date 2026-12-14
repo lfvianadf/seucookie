@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Nunito_Sans, Caveat } from "next/font/google";
 import { CONTATO, SITE_URL } from "@/lib/site";
 import { CarrinhoPainel } from "@/components/CarrinhoPainel";
 import { CarrinhoProvider } from "@/context/CarrinhoContext";
@@ -12,16 +11,24 @@ const epoche = localFont({
   display: "swap",
 });
 
-const nunitoSans = Nunito_Sans({
+const nunitoSans = localFont({
+  src: [
+    { path: "./fonts/nunito-sans-latin.woff2", weight: "400" },
+    { path: "./fonts/nunito-sans-latin.woff2", weight: "700" },
+  ],
   variable: "--font-nunito-sans",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const caveat = Caveat({
+const caveat = localFont({
+  src: [
+    { path: "./fonts/caveat-latin.woff2", weight: "500" },
+    { path: "./fonts/caveat-latin.woff2", weight: "600" },
+  ],
   variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500", "600"],
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 const TITULO_PADRAO = "seu cookie — cookies caseiros feitos à mão em Natal";
