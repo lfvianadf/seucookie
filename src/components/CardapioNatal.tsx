@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { FotoAmpliavel } from "@/components/FotoAmpliavel";
 import { GaleriaCookietones } from "@/components/GaleriaCookietones";
 import { ComprarCaixaNatal, ComprarCartaoNatal, ComprarCookietone, ComprarPoteNatal } from "@/components/CompraNatal";
 import { TornEdge } from "@/components/TornEdge";
@@ -44,7 +45,9 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto">
-            <Image className="natal-vitrine-foto" src="/natal/caixa-natalina-vitrine.webp" width={900} height={578} alt="Caixa vermelha de Natal aberta com seis cookies sortidos" sizes={TAMANHO_FOTO} />
+            <FotoAmpliavel src="/natal/caixa-natalina-vitrine.webp" largura={900} altura={578} nome="Caixa natalina">
+              <Image className="natal-vitrine-foto" src="/natal/caixa-natalina-vitrine.webp" width={900} height={578} alt="" sizes={TAMANHO_FOTO} />
+            </FotoAmpliavel>
             <p className="natal-foto-detalhe">Escolha os sabores</p>
             <div className="natal-descricao">
               <h3>Caixa natalina</h3>
@@ -55,9 +58,11 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto natal-pote">
-            <div className="natal-vitrine-foto">
-              <Image src="/natal/pote-natalino-vitrine.webp" width={585} height={715} alt="Pote de vidro personalizado do Seu Cookie, aberto com mini cookies e com a tampa natalina" sizes={TAMANHO_FOTO} />
-            </div>
+            <FotoAmpliavel src="/natal/pote-natalino-vitrine.webp" largura={585} altura={715} nome="Pote natalino">
+              <span className="natal-vitrine-foto">
+                <Image src="/natal/pote-natalino-vitrine.webp" width={585} height={715} alt="" sizes={TAMANHO_FOTO} />
+              </span>
+            </FotoAmpliavel>
             <p className="natal-foto-detalhe">Pote de vidro personalizado</p>
             <div className="natal-descricao">
               <h3>Pote natalino</h3>
@@ -68,9 +73,11 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto natal-cartao">
-            <div className="natal-vitrine-foto natal-cartao-foto">
-              <Image src="/natal/cartao-natalino-vitrine.webp" width={900} height={661} alt="Cartão de Natal do Seu Cookie, com um cookie embalado e espaço para a dedicatória" sizes={TAMANHO_FOTO} />
-            </div>
+            <FotoAmpliavel src="/natal/cartao-natalino-vitrine.webp" largura={900} altura={661} nome="Cartão natalino">
+              <span className="natal-vitrine-foto natal-cartao-foto">
+                <Image src="/natal/cartao-natalino-vitrine.webp" width={900} height={661} alt="" sizes={TAMANHO_FOTO} />
+              </span>
+            </FotoAmpliavel>
             <p className="natal-foto-detalhe">Com dedicatória</p>
             <div className="natal-descricao">
               <h3>Cartão natalino</h3>

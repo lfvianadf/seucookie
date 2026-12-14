@@ -42,7 +42,6 @@ export default async function CardapioPage() {
       <Header natal />
       <main className="loja">
         <section className="abertura abertura-natal">
-          <input className="sr-only neve-natal-pausa" type="checkbox" id="pausar-neve-natal" />
           <div className="neve-natal" aria-hidden="true">
             {[4, 9, 16, 23, 29, 34, 39, 47, 52, 57, 63, 68, 75, 81, 87, 94].map((x, i) => (
               <span key={x} style={{ left: `${x}%`, animationDelay: `-${(i * 0.89) % 12}s`, animationDuration: `${9 + i % 4 * 2}s`, width: i % 3 === 0 ? 4 : 2, height: i % 3 === 0 ? 4 : 2 }} />
@@ -54,10 +53,7 @@ export default async function CardapioPage() {
               <h1>Natal do<br />Seu Cookie</h1>
               <p>Cookietones recheados, caixas, potes e cartões com cookies. Feitos à mão em Natal, RN.</p>
               <a className="botao-principal" href="#natal">Ver cardápio de Natal <span aria-hidden="true">↓</span></a>
-              <div className="natal-acoes-secundarias">
-                <a className="link-claro natal-atalho" href="#cardapio">Ver cardápio de sempre</a>
-                <label className="neve-natal-controle" htmlFor="pausar-neve-natal">Pausar neve</label>
-              </div>
+              <a className="link-claro natal-atalho" href="#cardapio">Ver cardápio de sempre</a>
             </div>
             <CookietonesHero />
           </div>

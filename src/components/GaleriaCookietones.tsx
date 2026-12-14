@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FotoAmpliavel } from "@/components/FotoAmpliavel";
 import { useEffect, useState } from "react";
 
 const FOTOS = [
@@ -40,13 +41,16 @@ export function GaleriaCookietones() {
     <div className="galeria-cookietones" role="region" aria-roledescription="carrossel" aria-label="Fotos dos Cookietones"
       onMouseEnter={() => setPausaTemporaria(true)} onMouseLeave={() => setPausaTemporaria(false)}
       onFocusCapture={(evento) => { if (!evento.target.classList.contains("galeria-cookietones-pausa")) setReproduzir(false); }}>
-      <div className="galeria-cookietones-fotos">
+      <FotoAmpliavel src={`/natal/${FOTOS[foto].arquivo}`} nome={FOTOS[foto].descricao} largura={960} altura={1280}
+        aoAbrir={() => setReproduzir(false)} anterior={() => mudar(-1)} proxima={() => mudar(1)}>
+        <span className="galeria-cookietones-fotos">
         {FOTOS.map(({ arquivo, descricao }, i) => (
           <Image key={arquivo} src={`/natal/${arquivo}`} width={960} height={1280}
             sizes="(min-width: 1080px) 23vw, (min-width: 620px) 44vw, 92vw" alt={descricao}
             className={i === foto ? "foto-ativa" : undefined} aria-hidden={i !== foto} />
         ))}
-      </div>
+        </span>
+      </FotoAmpliavel>
       <div className="galeria-cookietones-controles">
         <div className="galeria-cookietones-botoes">
           <button type="button" aria-label="Foto anterior" onClick={() => mudar(-1)}>‹</button>
