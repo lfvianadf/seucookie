@@ -43,7 +43,7 @@ export function GaleriaCookietones() {
       <div className="galeria-cookietones-fotos">
         {FOTOS.map(({ arquivo, descricao }, i) => (
           <Image key={arquivo} src={`/natal/${arquivo}`} width={960} height={1280}
-            sizes="(min-width: 768px) 38vw, 90vw" alt={descricao}
+            sizes="(min-width: 1080px) 23vw, (min-width: 620px) 44vw, 92vw" alt={descricao}
             className={i === foto ? "foto-ativa" : undefined} aria-hidden={i !== foto} />
         ))}
       </div>

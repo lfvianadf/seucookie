@@ -5,12 +5,12 @@ import { useCarrinho } from "@/context/CarrinhoContext";
 import { IconeCesta } from "@/components/IconeCesta";
 import { formatarPreco } from "@/lib/site";
 
-const TAMANHOS = { P: 29.9, G: 59.9 };
+import { PRECO_CAIXA_NATAL, PRECO_CARTAO_NATAL, PRECO_POTE_NATAL, TAMANHOS_COOKIETONE as TAMANHOS } from "@/lib/natal";
 const SABORES_COOKIETONE = ["Ninho com Nutella", "Kinder"];
 const SABORES_CAIXA = ["Nutella", "Kinder", "Red Galak"];
 const LIMITE_CAIXA = 6;
-const CAIXA = { numero: "natal-caixa", nome: "Caixa natalina", ingredientes: "", preco: 39.9 };
-const CARTAO = { numero: "natal-cartao", nome: "Cartão natalino", ingredientes: "", peso: "1 cookie de 50 g; dedicatória a combinar", preco: 9.9 };
+const CAIXA = { numero: "natal-caixa", nome: "Caixa natalina", ingredientes: "", preco: PRECO_CAIXA_NATAL };
+const CARTAO = { numero: "natal-cartao", nome: "Cartão natalino", ingredientes: "", peso: "1 cookie de 50 g; dedicatória a combinar", preco: PRECO_CARTAO_NATAL };
 
 function AdicionarNatal({ preco, disabled, onClick }: { preco: number; disabled: boolean; onClick: () => void }) {
   return (
@@ -150,7 +150,7 @@ export function ComprarCartaoNatal() {
 
 export function ComprarPoteNatal() {
   const { adicionarSabor, abrirCarrinho, carregado } = useCarrinho();
-  const preco = 59.9;
+  const preco = PRECO_POTE_NATAL;
   return (
     <AdicionarNatal preco={preco} disabled={!carregado} onClick={() => {
       if (!carregado) return;
