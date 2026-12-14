@@ -37,15 +37,12 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto natal-cartao">
-            <span className="natal-cartao-icone" aria-hidden="true">
-              <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <rect x="2" y="4" width="36" height="24" rx="2" />
-                <path d="m3 6 17 12L37 6M3 26l12-11m22 11L25 15" />
-              </svg>
-            </span>
+            <div className="natal-cartao-foto">
+              <Image src="/natal/cartao-natalino.webp" width={1086} height={1448} alt="Cartão de Natal do Seu Cookie, com um cookie embalado à esquerda e espaço para a dedicatória à direita" sizes="(min-width: 768px) 42vw, 92vw" />
+            </div>
             <div className="natal-descricao">
               <h3>Cartão natalino</h3>
-              <p>Um cartão com dedicatória, acompanhado de um cookie de 50 g.</p>
+              <p>Um cartão com dedicatória, acompanhado de um cookie de 50 g. A dedicatória é combinada pelo WhatsApp.</p>
               <ComprarCartaoNatal />
             </div>
           </article>

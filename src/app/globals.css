@@ -334,14 +334,18 @@ button:disabled { cursor: default; }
 .natal-adicionar:not(:disabled):hover { background: var(--berinjela); translate: 0 -1px; }
 .natal-adicionar:not(:disabled):active { translate: 0 1px; }
 .natal-adicionar:disabled { background: var(--massa); color: var(--ameixa); border-color: var(--linha); }
-.natal-cartao { display: grid; grid-template-columns: 52px 1fr; align-items: center; padding: 18px; background: var(--massa); border: none; border-radius: 4px; }
-.natal-cartao .natal-adicionar { margin-top: 5px; }
-.natal-cartao-icone { color: var(--vinho-natal); width: 38px; }
+.natal-cartao { display: grid; align-items: center; padding: clamp(14px, 3vw, 32px); background: var(--massa); border: none; border-radius: 4px; }
+.natal-cartao-foto { position: relative; aspect-ratio: 1.23; min-width: 0; }
+.natal-cartao-foto img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  top: -22%;
+  left: 0;
+  clip-path: polygon(0% 37.6%, 77.8% 15.8%, 93.45% 48.1%, 15.35% 73.35%, 0% 44.2%);
+}
 @media (min-width: 768px) {
   .abertura-natal-miolo { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 90px); padding-block: 40px 58px; }
   .natal-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
-  .natal-cartao { grid-column: 1 / -1; }
-  .natal-cartao .natal-descricao { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; }
-  .natal-cartao h3, .natal-cartao p { grid-column: 1; }
-  .natal-cartao .natal-adicionar { grid-column: 2; grid-row: 1 / 3; }
+  .natal-cartao { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 32px; }
 }

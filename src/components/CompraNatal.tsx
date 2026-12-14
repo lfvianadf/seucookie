@@ -119,12 +119,31 @@ export function ComprarCaixaNatal() {
 }
 
 export function ComprarCartaoNatal() {
+  const [sabor, setSabor] = useState("");
   const { adicionarSabor, abrirCarrinho, carregado } = useCarrinho();
+
+  function adicionar() {
+    if (!carregado || !sabor) return;
+    adicionarSabor({
+      ...CARTAO,
+      numero: `${CARTAO.numero}-${SABORES_CAIXA.indexOf(sabor)}`,
+      nome: `${CARTAO.nome} · ${sabor}`,
+    });
+    abrirCarrinho();
+  }
+
   return (
-    <AdicionarNatal preco={CARTAO.preco} disabled={!carregado} onClick={() => {
-      if (!carregado) return;
-      adicionarSabor(CARTAO);
-      abrirCarrinho();
-    }} />
+    <div className="natal-compra">
+      <Grupo titulo="Sabor do cookie do cartão">
+        {SABORES_CAIXA.map((opcao) => (
+          <label key={opcao}>
+            <input type="radio" name="cartao-sabor" checked={opcao === sabor} onChange={() => setSabor(opcao)} />
+            <span>{opcao}</span>
+          </label>
+        ))}
+      </Grupo>
+      {!sabor && <p className="natal-ajuda">Escolha o sabor para adicionar.</p>}
+      <AdicionarNatal preco={CARTAO.preco} disabled={!carregado || !sabor} onClick={adicionar} />
+    </div>
   );
 }
