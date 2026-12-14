@@ -5,7 +5,7 @@ import { TornEdge } from "@/components/TornEdge";
 export function CardapioNatal() {
   return (
     <section className="relative secao natal" id="natal" aria-labelledby="titulo-natal">
-      <TornEdge cor="var(--massa)" />
+      <TornEdge cor="var(--vinho-natal)" />
       <div className="miolo">
         <h2 id="titulo-natal" className="titulo-grande">Encomendas de Natal</h2>
         <p className="natal-prazo">
@@ -13,8 +13,7 @@ export function CardapioNatal() {
         </p>
 
         <div className="natal-grade">
-          <article className="natal-produto natal-destaque">
-            <Image src="/natal/cookietones.webp" width={960} height={1280} alt="Dois Cookietones em tamanhos diferentes, com coberturas de chocolate e Kinder" sizes="(min-width: 768px) 45vw, 92vw" />
+          <article className="natal-produto">
             <div className="natal-descricao">
               <h3>Cookietones</h3>
               <p><strong>P {formatarPreco(29.9)} · G {formatarPreco(59.9)}</strong></p>

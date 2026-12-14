@@ -278,21 +278,42 @@ button:disabled { cursor: default; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
 
-/* Cardápio sazonal, independente do carrinho da loja. */
-.natal-atalho { display: block; width: fit-content; margin-top: 14px; }
-.natal { background: var(--berinjela); color: var(--massa); scroll-margin-top: 72px; }
-.natal .titulo-grande { color: inherit; }
-.natal :focus-visible { outline-color: var(--massa); }
-.natal-prazo { max-width: 52ch; margin: 12px 0 26px; }
-.natal-grade { display: grid; gap: 18px; }
-.natal-produto { display: grid; align-items: start; border: 1px solid #f3e5d369; min-width: 0; }
-.natal-produto > img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 65%; }
-.natal-descricao { display: grid; gap: 10px; padding: clamp(18px, 3vw, 34px); }
-.natal-descricao h3 { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.1; }
+/* O Natal muda a entrada, não o visual do cardápio de sempre. */
+:root { --vinho-natal: #50080f; }
+.cabecalho-natal, .abertura-natal { background: var(--vinho-natal); }
+.logo-cabecalho-natal {
+  width: 85px;
+  height: 54px;
+  object-fit: contain;
+  mask-image: radial-gradient(ellipse 67% 75%, black 58%, transparent 100%);
+}
+.abertura-natal { isolation: isolate; overflow: hidden; }
+.abertura-natal-miolo { display: grid; align-items: center; gap: 20px; padding-block: 28px 44px; }
+.abertura-natal .abertura-texto { width: auto; padding: 0; }
+.abertura-natal-foto { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 64%; border-radius: 4px; }
+.natal-atalho { display: block; width: fit-content; margin-top: 4px; }
+.neve-natal { position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
+.neve-natal span {
+  position: absolute; top: 0; border-radius: 50%; background: var(--papel);
+  opacity: 0; animation: neve-chegada 5s linear 1 both;
+}
+@keyframes neve-chegada {
+  0% { translate: 0 -12px; opacity: 0; }
+  15%, 65% { opacity: .55; }
+  100% { translate: 20px 620px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .neve-natal { display: none; } }
+.natal { background: var(--papel); color: var(--berinjela); scroll-margin-top: 72px; }
+.natal-prazo { max-width: 52ch; margin: 12px 0 28px; }
+.natal-grade { display: grid; gap: 24px; }
+.natal-produto { display: flex; flex-direction: column; gap: 14px; min-width: 0; border-top: 1px solid var(--linha); padding-top: 18px; }
+.natal-produto > img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 47%; border-radius: 4px; }
+.natal-descricao { display: grid; gap: 8px; }
+.natal-descricao h3 { font: 1.75rem/1.1 var(--font-epoche), serif; }
 .natal-descricao dt { font-weight: 700; margin-top: 8px; }
 .natal-descricao dd { margin: 0; }
-.natal-descricao .link-claro { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; margin-top: 6px; }
+.natal-descricao .link-claro { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; width: fit-content; margin-top: 0; }
 @media (min-width: 768px) {
-  .natal-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .natal-destaque { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .abertura-natal-miolo { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 90px); padding-block: 40px 58px; }
+  .natal-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 }

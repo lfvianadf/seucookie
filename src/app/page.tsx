@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TornEdge } from "@/components/TornEdge";
@@ -38,23 +39,29 @@ export default async function CardapioPage() {
 
   return (
     <>
-      <Header />
+      <Header natal />
       <main className="loja">
-        <section className="abertura">
-          <div className="estampa-abertura" aria-hidden="true" />
-          <div className="miolo">
+        <section className="abertura abertura-natal">
+          <div className="neve-natal" aria-hidden="true">
+            {[4, 9, 16, 23, 29, 34, 39, 47, 52, 57, 63, 68, 75, 81, 87, 94].map((x, i) => (
+              <span key={x} style={{ left: `${x}%`, animationDelay: `-${(i * 0.73) % 4}s`, width: i % 3 === 0 ? 4 : 2, height: i % 3 === 0 ? 4 : 2 }} />
+            ))}
+          </div>
+          <div className="miolo abertura-natal-miolo">
             <div className="abertura-texto">
-              <p className="rubrica">Feito à mão em Natal, RN</p>
-              <h1>Qual é o seu<br />cookie de hoje?</h1>
-              <p>Conheça as receitas da casa, escolha seu recheio favorito e peça pelo WhatsApp.</p>
-              <a className="botao-principal" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
-              <a className="link-claro natal-atalho" href="#natal">Ver cardápio de Natal <span aria-hidden="true">↓</span></a>
+              <p className="rubrica">Da nossa fornada, com carinho</p>
+              <h1>Natal do<br />Seu Cookie</h1>
+              <p>Cookietones recheados, caixas de cookies e cartões com dedicatória. Feitos à mão em Natal, RN.</p>
+              <a className="botao-principal" href="#natal">Ver cardápio de Natal <span aria-hidden="true">↓</span></a>
+              <a className="link-claro natal-atalho" href="#cardapio">Ver cardápio de sempre</a>
             </div>
+            <Image className="abertura-natal-foto" src="/natal/cookietones.webp" width={960} height={1280} alt="Cookietones de Ninho com Nutella e Kinder na mesa de Natal" sizes="(min-width: 768px) 48vw, 90vw" priority />
           </div>
         </section>
 
+        <CardapioNatal />
+
         <section className="relative bg-papel secao" id="cardapio">
-          <TornEdge cor="var(--berinjela)" />
           <div className="miolo">
             <div className="titulo-secao"><h2>O cardápio</h2><span aria-hidden="true" /></div>
             {capitulos.map((capitulo) => (
@@ -77,9 +84,8 @@ export default async function CardapioPage() {
           </div>
         </section>
 
-        <CardapioNatal />
-
         <section id="encomendas" className="relative encomendas" aria-labelledby="titulo-encomendas">
+          <TornEdge cor="var(--massa)" />
           <div className="miolo encomendas-grade">
             <div className="encomendas-apresentacao">
               <div>
