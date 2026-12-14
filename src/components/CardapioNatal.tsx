@@ -14,6 +14,7 @@ export function CardapioNatal() {
 
         <div className="natal-grade">
           <article className="natal-produto">
+            <Image src="/natal/cookietone-aberto.webp" width={900} height={585} alt="Cookietone aberto com o recheio de Ninho e Nutella à mostra" sizes="(min-width: 768px) 46vw, 92vw" />
             <div className="natal-descricao">
               <h3>Cookietones</h3>
               <p><strong>P {formatarPreco(29.9)} · G {formatarPreco(59.9)}</strong></p>
@@ -30,7 +31,7 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto">
-            <Image src="/natal/caixa-natalina.webp" width={820} height={755} alt="Caixa vermelha de Natal aberta com seis cookies sortidos" sizes="(min-width: 768px) 34vw, 92vw" />
+            <Image src="/natal/caixa-natalina.webp" width={900} height={578} alt="Caixa vermelha de Natal aberta com seis cookies sortidos" sizes="(min-width: 768px) 46vw, 92vw" />
             <div className="natal-descricao">
               <h3>Caixa natalina</h3>
               <p>6 cookies de 50 g à sua escolha entre Nutella, Kinder e Red Galak.</p>
@@ -41,7 +42,13 @@ export function CardapioNatal() {
             </div>
           </article>
 
-          <article className="natal-produto">
+          <article className="natal-produto natal-cartao">
+            <span className="natal-cartao-icone" aria-hidden="true">
+              <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="2" y="4" width="36" height="24" rx="2" />
+                <path d="m3 6 17 12L37 6M3 26l12-11m22 11L25 15" />
+              </svg>
+            </span>
             <div className="natal-descricao">
               <h3>Cartão natalino</h3>
               <p>Um cartão com dedicatória, acompanhado de um cookie de 50 g.</p>
