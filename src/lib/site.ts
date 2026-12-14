@@ -134,7 +134,8 @@ export function montarMensagemPedido(
     const dentroParenteses = composicao || item.peso;
     const detalhe = dentroParenteses ? ` (${dentroParenteses})` : "";
     const subtotal = formatarPreco(item.preco * item.quantidade);
-    return `• ${item.quantidade}x nº${item.numero} ${item.nome}${detalhe} — ${subtotal}`;
+    const numero = item.numero.startsWith("natal-") ? "" : `nº${item.numero} `;
+    return `• ${item.quantidade}x ${numero}${item.nome}${detalhe} — ${subtotal}`;
   });
 
   return [
@@ -143,6 +144,9 @@ export function montarMensagemPedido(
     ...linhas,
     "",
     `Total: ${formatarPreco(total)}`,
+    ...(itens.some((item) => item.numero.startsWith("natal-"))
+      ? ["", "Gostaria de combinar a entrega da encomenda de Natal (mínimo de 24h de antecedência)."]
+      : []),
     ...(pedidoId ? [`Pedido #${pedidoId.slice(0, 8)}`] : []),
   ].join("\n");
 }

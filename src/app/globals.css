@@ -317,8 +317,25 @@ button:disabled { cursor: default; }
 .natal-descricao h3 { font: 1.75rem/1.1 var(--font-epoche), serif; }
 .natal-descricao dt { font-weight: 700; margin-top: 8px; }
 .natal-descricao dd { margin: 0; }
-.natal-descricao .link-claro { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; width: fit-content; margin-top: auto; }
+.natal-compra { align-self: stretch; display: grid; gap: 10px; margin-top: auto; padding-top: 12px; }
+.natal-escolha legend { font-weight: 800; margin-bottom: 5px; }
+.natal-opcoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.natal-opcoes label { position: relative; cursor: pointer; }
+.natal-opcoes input { position: absolute; opacity: 0; }
+.natal-opcoes label span { display: grid; place-items: center; min-height: 44px; padding: 7px 12px; border: 1px solid var(--linha); border-radius: 4px; font-size: .9rem; }
+.natal-opcoes input:checked + span { background: var(--massa); border-color: var(--vinho-natal); color: var(--vinho-natal); font-weight: 800; }
+.natal-opcoes input:focus-visible + span { outline: 2px solid var(--vinho-natal); outline-offset: 2px; }
+.natal-sabores li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--linha); padding-block: 3px; }
+.natal-sabores .passador { gap: 4px; }
+.natal-ajuda { font-size: .875rem; color: var(--ameixa); }
+.natal-adicionar { display: flex; flex-wrap: wrap; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 5px 9px; padding: 9px 12px; border: 1px solid var(--vinho-natal); border-radius: 5px; background: var(--vinho-natal); color: var(--papel); font-size: .95rem; font-weight: 800; transition: background-color .18s, translate .18s; }
+.natal-adicionar svg { width: 25px; height: 25px; }
+.natal-adicionar span { flex: 1; text-align: left; }
+.natal-adicionar:not(:disabled):hover { background: var(--berinjela); translate: 0 -1px; }
+.natal-adicionar:not(:disabled):active { translate: 0 1px; }
+.natal-adicionar:disabled { background: var(--massa); color: var(--ameixa); border-color: var(--linha); }
 .natal-cartao { display: grid; grid-template-columns: 52px 1fr; align-items: center; padding: 18px; background: var(--massa); border: none; border-radius: 4px; }
+.natal-cartao .natal-adicionar { margin-top: 5px; }
 .natal-cartao-icone { color: var(--vinho-natal); width: 38px; }
 @media (min-width: 768px) {
   .abertura-natal-miolo { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 90px); padding-block: 40px 58px; }
@@ -326,5 +343,5 @@ button:disabled { cursor: default; }
   .natal-cartao { grid-column: 1 / -1; }
   .natal-cartao .natal-descricao { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; }
   .natal-cartao h3, .natal-cartao p { grid-column: 1; }
-  .natal-cartao .link-claro { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+  .natal-cartao .natal-adicionar { grid-column: 2; grid-row: 1 / 3; }
 }
