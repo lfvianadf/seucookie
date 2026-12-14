@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CookietonesHero } from "@/components/CookietonesHero";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TornEdge } from "@/components/TornEdge";
@@ -52,14 +52,14 @@ export default async function CardapioPage() {
             <div className="abertura-texto">
               <p className="rubrica">Da nossa fornada, com carinho</p>
               <h1>Natal do<br />Seu Cookie</h1>
-              <p>Cookietones recheados, caixas de cookies e cartões com dedicatória. Feitos à mão em Natal, RN.</p>
+              <p>Cookietones recheados, caixas, potes e cartões com cookies. Feitos à mão em Natal, RN.</p>
               <a className="botao-principal" href="#natal">Ver cardápio de Natal <span aria-hidden="true">↓</span></a>
               <div className="natal-acoes-secundarias">
                 <a className="link-claro natal-atalho" href="#cardapio">Ver cardápio de sempre</a>
                 <label className="neve-natal-controle" htmlFor="pausar-neve-natal">Pausar neve</label>
               </div>
             </div>
-            <Image className="abertura-natal-foto" src="/natal/cookietones.webp" width={960} height={1280} alt="Cookietones de Ninho com Nutella e Kinder na mesa de Natal" sizes="(min-width: 768px) 48vw, 90vw" priority />
+            <CookietonesHero />
           </div>
         </section>
 

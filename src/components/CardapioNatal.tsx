@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ComprarCaixaNatal, ComprarCartaoNatal, ComprarCookietone } from "@/components/CompraNatal";
+import { GaleriaCookietones } from "@/components/GaleriaCookietones";
+import { ComprarCaixaNatal, ComprarCartaoNatal, ComprarCookietone, ComprarPoteNatal } from "@/components/CompraNatal";
 import { TornEdge } from "@/components/TornEdge";
 
 export function CardapioNatal() {
@@ -14,7 +15,7 @@ export function CardapioNatal() {
 
         <div className="natal-grade">
           <article className="natal-produto">
-            <Image src="/natal/cookietone-aberto.webp" width={900} height={585} alt="Cookietone aberto com o recheio de Ninho e Nutella à mostra" sizes="(min-width: 768px) 46vw, 92vw" />
+            <GaleriaCookietones />
             <div className="natal-descricao">
               <h3>Cookietones</h3>
               <dl>
@@ -36,9 +37,20 @@ export function CardapioNatal() {
             </div>
           </article>
 
+          <article className="natal-produto natal-cartao natal-pote">
+            <div className="natal-pote-foto">
+              <Image src="/natal/pote-natalino.webp" width={585} height={715} alt="Pote de vidro personalizado do Seu Cookie, aberto com mini cookies e com a tampa natalina" sizes="(min-width: 768px) 28vw, 78vw" />
+            </div>
+            <div className="natal-descricao">
+              <h3>Pote natalino</h3>
+              <p>35 mini cookies em um pote de vidro personalizado.</p>
+              <ComprarPoteNatal />
+            </div>
+          </article>
+
           <article className="natal-produto natal-cartao">
             <div className="natal-cartao-foto">
-              <Image src="/natal/cartao-natalino.webp" width={1086} height={1448} alt="Cartão de Natal do Seu Cookie, com um cookie embalado à esquerda e espaço para a dedicatória à direita" sizes="(min-width: 768px) 42vw, 92vw" />
+              <Image src="/natal/cartao-natalino.webp" width={900} height={661} alt="Cartão de Natal do Seu Cookie, com um cookie embalado à esquerda e espaço para a dedicatória à direita" sizes="(min-width: 768px) 42vw, 92vw" />
             </div>
             <div className="natal-descricao">
               <h3>Cartão natalino</h3>

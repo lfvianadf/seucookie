@@ -290,7 +290,7 @@ button:disabled { cursor: default; }
 .abertura-natal { isolation: isolate; overflow: hidden; }
 .abertura-natal-miolo { display: grid; align-items: center; gap: 20px; padding-block: 28px 44px; }
 .abertura-natal .abertura-texto { width: auto; padding: 0; }
-.abertura-natal-foto { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 64%; border-radius: 4px; }
+.abertura-natal-foto { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 18px #25010965); }
 .natal-atalho { display: block; width: fit-content; margin-top: 4px; }
 .neve-natal { position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
 .neve-natal span {
@@ -313,6 +313,15 @@ button:disabled { cursor: default; }
 .natal-grade { display: grid; gap: 24px; }
 .natal-produto { display: flex; flex-direction: column; gap: 14px; min-width: 0; border-top: 1px solid var(--linha); padding-top: 18px; }
 .natal-produto > img { width: 100%; aspect-ratio: 20 / 13; height: auto; object-fit: cover; object-position: center; border-radius: 4px; }
+.galeria-cookietones-fotos { display: grid; aspect-ratio: 20 / 13; border-radius: 4px; overflow: hidden; background: var(--massa); }
+.galeria-cookietones-fotos img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.galeria-cookietones-fotos .foto-ativa { opacity: 1; }
+.galeria-cookietones-controles { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-block: 4px; font-size: .85rem; }
+.galeria-cookietones-botoes { display: flex; gap: 3px; }
+.galeria-cookietones-botoes button { width: 44px; height: 44px; border: 1px solid var(--linha); border-radius: 50%; font-size: 1.25rem; }
+.galeria-cookietones-controles p { flex: 1; }
+.galeria-cookietones-controles p span { color: var(--ameixa); white-space: nowrap; }
+.galeria-cookietones-pausa { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .natal-descricao { display: flex; flex: 1; flex-direction: column; align-items: start; gap: 8px; }
 .natal-descricao h3 { font: 1.75rem/1.1 var(--font-epoche), serif; }
 .natal-descricao dt { font-weight: 700; margin-top: 8px; }
@@ -335,14 +344,13 @@ button:disabled { cursor: default; }
 .natal-adicionar:not(:disabled):active { translate: 0 1px; }
 .natal-adicionar:disabled { background: var(--massa); color: var(--ameixa); border-color: var(--linha); }
 .natal-cartao { display: grid; align-items: center; padding: clamp(14px, 3vw, 32px); background: var(--massa); border: none; border-radius: 4px; }
-.natal-cartao-foto { position: relative; aspect-ratio: 1.23; min-width: 0; }
+.natal-pote-foto img { display: block; width: min(100%, 320px); height: auto; margin-inline: auto; mix-blend-mode: multiply; }
+.natal-cartao-foto { min-width: 0; }
 .natal-cartao-foto img {
-  position: absolute;
+  display: block;
   width: 100%;
   height: auto;
-  top: -22%;
-  left: 0;
-  clip-path: polygon(0% 37.6%, 77.8% 15.8%, 93.45% 48.1%, 15.35% 73.35%, 0% 44.2%);
+  clip-path: polygon(0% 32%, 85.2% 0%, 100% 67.4%, 14.2% 100%);
 }
 @media (min-width: 768px) {
   .abertura-natal-miolo { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 90px); padding-block: 40px 58px; }

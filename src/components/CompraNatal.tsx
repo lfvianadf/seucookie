@@ -147,3 +147,15 @@ export function ComprarCartaoNatal() {
     </div>
   );
 }
+
+export function ComprarPoteNatal() {
+  const { adicionarSabor, abrirCarrinho, carregado } = useCarrinho();
+  const preco = 59.9;
+  return (
+    <AdicionarNatal preco={preco} disabled={!carregado} onClick={() => {
+      if (!carregado) return;
+      adicionarSabor({ numero: "natal-pote", nome: "Pote natalino", ingredientes: "", peso: "35 mini cookies · pote de vidro personalizado", preco });
+      abrirCarrinho();
+    }} />
+  );
+}
