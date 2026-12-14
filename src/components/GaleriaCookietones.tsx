@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const FOTOS = [
-  { arquivo: "cookietone-ninho-inteiro.webp", descricao: "Ninho com Nutella inteiro" },
-  { arquivo: "cookietone-aberto.webp", descricao: "Recheio de Ninho com Nutella" },
-  { arquivo: "cookietone-kinder-inteiro.webp", descricao: "Kinder inteiro" },
-  { arquivo: "cookietone-kinder-aberto.webp", descricao: "Recheio de Kinder" },
+  { arquivo: "cookietone-ninho-inteiro-original.webp", descricao: "Ninho com Nutella inteiro" },
+  { arquivo: "cookietone-aberto-original.webp", descricao: "Recheio de Ninho com Nutella" },
+  { arquivo: "cookietone-kinder-inteiro-original.webp", descricao: "Kinder inteiro" },
+  { arquivo: "cookietone-kinder-aberto-original.webp", descricao: "Recheio de Kinder" },
 ];
 
 export function GaleriaCookietones() {
@@ -42,8 +42,8 @@ export function GaleriaCookietones() {
       onFocusCapture={(evento) => { if (!evento.target.classList.contains("galeria-cookietones-pausa")) setReproduzir(false); }}>
       <div className="galeria-cookietones-fotos">
         {FOTOS.map(({ arquivo, descricao }, i) => (
-          <Image key={arquivo} src={`/natal/${arquivo}`} width={960} height={740}
-            sizes="(min-width: 768px) 46vw, 92vw" alt={descricao}
+          <Image key={arquivo} src={`/natal/${arquivo}`} width={960} height={1280}
+            sizes="(min-width: 768px) 38vw, 90vw" alt={descricao}
             className={i === foto ? "foto-ativa" : undefined} aria-hidden={i !== foto} />
         ))}
       </div>

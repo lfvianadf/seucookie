@@ -290,7 +290,7 @@ button:disabled { cursor: default; }
 .abertura-natal { isolation: isolate; overflow: hidden; }
 .abertura-natal-miolo { display: grid; align-items: center; gap: 20px; padding-block: 28px 44px; }
 .abertura-natal .abertura-texto { width: auto; padding: 0; }
-.abertura-natal-foto { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 18px #25010965); }
+.abertura-natal-foto { display: block; width: min(84%, 400px); height: auto; justify-self: center; filter: drop-shadow(0 12px 18px #25010965); }
 .natal-atalho { display: block; width: fit-content; margin-top: 4px; }
 .neve-natal { position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
 .neve-natal span {
@@ -313,8 +313,11 @@ button:disabled { cursor: default; }
 .natal-grade { display: grid; gap: 24px; }
 .natal-produto { display: flex; flex-direction: column; gap: 14px; min-width: 0; border-top: 1px solid var(--linha); padding-top: 18px; }
 .natal-produto > img { width: 100%; aspect-ratio: 20 / 13; height: auto; object-fit: cover; object-position: center; border-radius: 4px; }
-.galeria-cookietones-fotos { display: grid; aspect-ratio: 20 / 13; border-radius: 4px; overflow: hidden; background: var(--massa); }
-.galeria-cookietones-fotos img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.galeria-cookietones-fotos { position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--massa); }
+.galeria-cookietones-fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+@media (min-width: 768px) {
+  .galeria-cookietones-fotos { aspect-ratio: 6 / 5; max-height: 470px; }
+}
 .galeria-cookietones-fotos .foto-ativa { opacity: 1; }
 .galeria-cookietones-controles { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-block: 4px; font-size: .85rem; }
 .galeria-cookietones-botoes { display: flex; gap: 3px; }
