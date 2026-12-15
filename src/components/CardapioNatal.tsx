@@ -45,8 +45,8 @@ export function CardapioNatal() {
           </article>
 
           <article className="natal-produto">
-            <FotoAmpliavel src="/natal/caixa-natalina-foto-dez15.svg" largura={960} altura={1040} nome="Caixa natalina">
-              <Image className="natal-vitrine-foto" src="/natal/caixa-natalina-foto-dez15.svg" width={960} height={1040} alt="" sizes={TAMANHO_FOTO} />
+            <FotoAmpliavel src="/natal/caixa-natalina-inteira.webp" largura={1372} altura={1166} nome="Caixa natalina">
+              <Image className="natal-vitrine-foto" src="/natal/caixa-natalina-inteira.webp" width={1372} height={1166} alt="" sizes={TAMANHO_FOTO} />
             </FotoAmpliavel>
             <p className="natal-foto-detalhe">Escolha os sabores</p>
             <div className="natal-descricao">
