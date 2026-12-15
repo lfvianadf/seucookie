@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CardapioPage() {
-  const { sabores, caixa, saboresDaCaixa } = await buscarCardapio();
+  const { sabores, caixa, saboresDaCaixa, precosNatal } = await buscarCardapio();
   const capitulos = agruparPorCapitulo(sabores);
 
   return (
@@ -59,7 +59,7 @@ export default async function CardapioPage() {
           </div>
         </section>
 
-        <CardapioNatal />
+        <CardapioNatal precos={precosNatal} />
 
         <section className="relative bg-papel secao" id="cardapio">
           <div className="miolo">
@@ -109,8 +109,8 @@ export default async function CardapioPage() {
               <div>
                 <dt className="font-bold">Como comprar?</dt>
                 <dd className="mt-1 text-ameixa">
-                  Adicione os cookies ou a caixa ao carrinho e envie o pedido
-                  pelo WhatsApp. O pagamento é combinado na conversa.
+                  Escolha os cookies, informe seu nome e WhatsApp e confirme o pedido no carrinho.
+                  Na conversa, combine o pagamento e a entrega ou retirada.
                 </dd>
               </div>
               <div>

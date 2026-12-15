@@ -191,6 +191,12 @@ button:disabled { cursor: default; }
 .painel-pedido { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: none; width: min(100%, 440px); max-width: 100%; background: var(--papel); color: var(--berinjela); }
 .painel-pedido::backdrop { background: #43303b85; }
 .painel-pedido button { min-height: 44px; min-width: 44px; }
+@media (max-height: 640px) {
+  .painel-pedido form > div, .painel-pedido li { padding-block: 8px; }
+}
+@media (max-height: 520px) {
+  .painel-pedido form { display: block; overflow-y: auto; }
+}
 @media (min-width: 701px) {
   .miolo { width: min(100% - 80px, 1200px); }
   .cabecalho .miolo { min-height: 76px; }

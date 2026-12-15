@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { ComposicaoCaixa, ItemCarrinho, Receita } from "@/lib/site";
+import { chaveProduto, type ComposicaoCaixa, type ItemCarrinho, type Receita } from "@/lib/site";
 
 const CHAVE_STORAGE = "seucookie:carrinho";
 
@@ -33,12 +33,12 @@ type CarrinhoContextValor = {
 
 const CarrinhoContext = createContext<CarrinhoContextValor | null>(null);
 
-function idDaCaixa(numeroCaixa: string, composicao: ComposicaoCaixa[]) {
-  const assinatura = [...composicao]
-    .sort((a, b) => a.numero.localeCompare(b.numero))
-    .map((c) => `${c.numero}x${c.quantidade}`)
+function idDaCaixa(idCaixa: string, composicao: ComposicaoCaixa[]) {
+  const assinatura = composicao
+    .map((c) => `${chaveProduto(c)}x${c.quantidade}`)
+    .sort()
     .join(",");
-  return `${numeroCaixa}:${assinatura}`;
+  return `${idCaixa}:${assinatura}`;
 }
 
 export function CarrinhoProvider({ children }: { children: ReactNode }) {
@@ -50,7 +50,10 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
     try {
       const salvo = window.localStorage.getItem(CHAVE_STORAGE);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- carrega o carrinho persistido uma única vez, no mount
-      if (salvo) setItens(JSON.parse(salvo));
+      if (salvo) setItens(JSON.parse(salvo).map((item: ItemCarrinho) => ({
+        ...item,
+        id: item.composicao ? idDaCaixa(chaveProduto(item), item.composicao) : chaveProduto(item),
+      })));
     } catch {
       // localStorage indisponível — segue com carrinho vazio
     }
@@ -59,15 +62,20 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!carregado) return;
-    window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify(itens));
+    try {
+      window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify(itens));
+    } catch {
+      // Alguns navegadores bloqueiam a gravação. O carrinho ainda funciona em memória.
+    }
   }, [itens, carregado]);
 
   function adicionarSabor(receita: Receita) {
+    const id = chaveProduto(receita);
     setItens((atual) => {
-      const existente = atual.find((item) => item.id === receita.numero);
+      const existente = atual.find((item) => item.id === id);
       if (existente) {
         return atual.map((item) =>
-          item.id === receita.numero
+          item.id === id
             ? { ...item, quantidade: item.quantidade + 1 }
             : item,
         );
@@ -75,7 +83,7 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
       return [
         ...atual,
         {
-          id: receita.numero,
+          id,
           numero: receita.numero,
           nome: receita.nome,
           peso: receita.peso,
@@ -92,7 +100,7 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
     composicao: ComposicaoCaixa[],
     precoFinal: number,
   ) {
-    const id = idDaCaixa(caixa.numero, composicao);
+    const id = idDaCaixa(chaveProduto(caixa), composicao);
     setItens((atual) => {
       const existente = atual.find((item) => item.id === id);
       if (existente) {

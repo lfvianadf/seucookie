@@ -62,7 +62,7 @@ export function calcularPrecoBox(
   return precoBase + acrescimos;
 }
 
-/** Usados só se a busca no Supabase falhar ou vier vazia — ver src/lib/produtos.ts */
+/** Usados só se a busca no Supabase falhar — ver src/lib/produtos.ts */
 export const SABORES_FALLBACK: Receita[] = [
   {
     numero: "01",
@@ -122,6 +122,11 @@ export type ItemCarrinho = {
   produtoId?: string;
 };
 
+// O número de receita pode estar vazio ou se repetir entre produtos do CRM.
+export function chaveProduto(item: Pick<Receita, "produtoId" | "numero">) {
+  return item.produtoId || item.numero;
+}
+
 export function montarMensagemPedido(
   itens: ItemCarrinho[],
   total: number,
@@ -134,12 +139,14 @@ export function montarMensagemPedido(
     const dentroParenteses = composicao || item.peso;
     const detalhe = dentroParenteses ? ` (${dentroParenteses})` : "";
     const subtotal = formatarPreco(item.preco * item.quantidade);
-    const numero = item.numero.startsWith("natal-") ? "" : `nº${item.numero} `;
+    const numero = /^\d+$/.test(item.numero) ? `nº${item.numero} ` : "";
     return `• ${item.quantidade}x ${numero}${item.nome}${detalhe} — ${subtotal}`;
   });
 
   return [
-    "Oi! Vim pelo site e queria fazer esse pedido:",
+    pedidoId
+      ? `Oi! Fiz o pedido #${pedidoId.slice(0, 8)} pelo site e queria combinar o pagamento e a entrega ou retirada.`
+      : "Oi! Preciso de ajuda para confirmar este pedido do site.",
     "",
     ...linhas,
     "",
@@ -147,6 +154,5 @@ export function montarMensagemPedido(
     ...(itens.some((item) => item.numero.startsWith("natal-"))
       ? ["", "Gostaria de combinar a entrega da encomenda de Natal (mínimo de 24h de antecedência)."]
       : []),
-    ...(pedidoId ? [`Pedido #${pedidoId.slice(0, 8)}`] : []),
   ].join("\n");
 }
