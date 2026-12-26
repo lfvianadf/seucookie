@@ -1,7 +1,7 @@
 export const SITE_URL = "https://seucookiebr.com.br";
 
 export const CONTATO = {
-  whatsapp: "5584994082236",
+  whatsapp: "5584991160887",
   instagram: "sigaseucookie",
   cidade: "Natal",
 };
