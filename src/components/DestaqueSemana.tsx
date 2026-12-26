@@ -22,11 +22,11 @@ const fotos: Record<string, { chamada: string; contorno: string; ajuste?: string
     contorno: "M23 381 Q25 326 39 305 Q54 249 81 236 Q77 217 109 188 Q139 158 194 155 L270 139 Q312 136 357 155 L370 157 Q426 189 452 221 Q492 260 499 302 Q519 390 496 431 L477 471 Q450 526 407 547 L365 571 Q319 604 243 595 L225 592 L201 596 Q124 580 81 521 Q49 473 34 425Z",
   },
   "cb2422af-729d-474b-8a78-386c4829c72c.jpeg": {
-    chamada: "Massa de chocoduo, recheio de Kinder Bueno e um pedaço da barrinha por cima.",
+    chamada: "Massa de chocoduo com Kinder Bueno no recheio e um pedaço da barrinha por cima.",
     contorno: "M18 352 Q23 299 49 254 C53 249 62 254 62 246 Q60 239 65 235 L109 196 Q134 160 158 159 Q177 139 214 131 L237 135 Q258 106 264 120 Q269 131 282 131 Q357 140 375 174 Q417 190 446 236 L469 260 Q522 318 520 337 L515 384 Q530 402 505 450 Q484 497 421 522 Q373 553 319 565 Q266 585 226 583 L181 576 Q147 558 114 542 L72 508 L58 483 Q39 454 38 428 Q19 396 18 352Z",
   },
   "19779446-b9c9-4017-8dfa-03ca2c1a6b3e.jpeg": {
-    chamada: "Cookie de duplo chocolate com creme de Ovomaltine e pedacinhos crocantes de Ovomaltine Rocks.",
+    chamada: "Massa de duplo chocolate, recheio de Ovomaltine e pedacinhos de Ovomaltine Rocks.",
     contorno: "M33 340 Q42 246 121 176 Q154 138 218 125 Q248 112 273 122 L290 119 Q369 145 387 166 Q422 179 434 224 L451 250 L480 289 Q517 298 513 322 L504 360 L502 391 L485 438 Q467 502 411 553 Q340 611 266 609 L187 591 L145 570 Q111 560 91 524 L58 482 Q33 490 43 437 Q33 394 33 340Z",
   },
 };
@@ -40,23 +40,21 @@ export function DestaqueSemana({ sabor }: { sabor: Receita }) {
   return (
     <section className="hero destaque" aria-labelledby="sabor-da-semana" data-enter>
       <div className="miolo wrap">
-        <div className="hero-text destaque-texto">
-          <p className="rubrica">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m12 2 3 7 7 1-5.5 5 1.5 7-6-4-6 4 1.5-7L2 10l7-1Z" />
-            </svg>
-            Destaque da semana
-          </p>
+        <div className="hero-text destaque-titulo">
+          {sabor.numero !== "—" && (
+            <p className="destaque-chamada">
+              receita nº{" "}
+              <span>
+                {sabor.numero}
+                <svg aria-hidden="true" viewBox="0 0 60 44" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6">
+                  <path d="M39 3C25 1 5 9 3 23S16 43 33 40C49 37 59 27 56 16S34 0 17 9" />
+                </svg>
+              </span>
+            </p>
+          )}
           <h1 id="sabor-da-semana" data-longo={/\S{9}/.test(sabor.nome) || undefined}>
             <span className="sr-only">Cookie de </span>{sabor.nome}
           </h1>
-          <p className="destaque-descricao">
-            {arte?.chamada || sabor.ingredientes || "Cookie feito à mão em Natal, RN."}
-          </p>
-          <div className="destaque-compra">
-            <SeletorQuantidadeSabor sabor={sabor} destaque />
-          </div>
-          <a className="destaque-link" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
         </div>
         <div className="destaque-prato hero__art">
           <Image src="/marca/prato.webp" alt="" width={1254} height={1254} priority sizes="(max-width: 700px) 92vw, (max-width: 1200px) 50vw, 640px" />
@@ -81,14 +79,25 @@ export function DestaqueSemana({ sabor }: { sabor: Receita }) {
               onError={foto ? () => setErroFoto(foto) : undefined}
             />
           </div>
-          {sabor.numero !== "—" && (
-            <span className="destaque-nota">
-              receita nº {sabor.numero}
-              <svg aria-hidden="true" viewBox="0 0 90 54" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M85 3C78 32 47 53 6 38m13-8L4 38l10 13" />
-              </svg>
-            </span>
-          )}
+          <svg className="destaque-nota" viewBox="0 0 500 500" role="img" aria-label="Destaque da semana">
+            <defs>
+              <path id="arco-destaque" d="M245 24a224 224 0 0 1 224 224" />
+            </defs>
+            <text textAnchor="middle">
+              <textPath href="#arco-destaque" startOffset="43%">destaque da semana</textPath>
+            </text>
+          </svg>
+        </div>
+        <div className="destaque-pedido">
+          <p className="destaque-descricao">
+            {arte?.chamada || sabor.ingredientes || "Cookie feito à mão em Natal, RN."}
+          </p>
+          <div className="destaque-compra">
+            <SeletorQuantidadeSabor sabor={sabor} destaque />
+          </div>
+          <a className="destaque-link" href="#cardapio">
+            <span>Ver outros sabores</span> <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
     </section>

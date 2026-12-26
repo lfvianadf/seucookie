@@ -13,6 +13,7 @@ export function SeletorQuantidadeSabor({ sabor, destaque = false }: { sabor: Rec
   const adicionar = destaque && !quantidade;
   return (
     <>
+      {adicionar && <strong id="destaque-preco">{formatarPreco(sabor.preco)}</strong>}
       <div className={adicionar ? undefined : "passador"}>
         {destaque && (
           <span className="sr-only" role="status">Quantidade de {sabor.nome} no pedido, {quantidade}.</span>
@@ -22,10 +23,11 @@ export function SeletorQuantidadeSabor({ sabor, destaque = false }: { sabor: Rec
         )}
         <ContadorQuantidade valor={quantidade} oculto={quantidade === 0} />
         <button type="button" onClick={() => adicionarSabor(sabor)} disabled={sabor.status === "esse acabou :(" || limite}
+          aria-describedby={adicionar ? "destaque-preco" : undefined}
           className={adicionar ? "botao-principal" : undefined}
           aria-label={adicionar ? undefined : `${quantidade ? "Aumentar" : "Adicionar"} ${sabor.nome}`}>
           {adicionar ? (
-            <><IconeCesta className="size-5" /> Adicionar ao pedido <span aria-hidden="true">·</span> {formatarPreco(sabor.preco)}</>
+            <><IconeCesta className="size-5" /> Adicionar ao pedido</>
           ) : "+"}
         </button>
       </div>
