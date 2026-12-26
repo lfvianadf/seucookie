@@ -1,5 +1,4 @@
 import { supabase } from "./supabase";
-import { PRECOS_NATAL_FALLBACK, type PrecosNatal } from "./natal";
 import { CAIXA_FALLBACK, SABORES_FALLBACK, type Receita } from "./site";
 
 export type ProdutoSupabase = {
@@ -50,7 +49,6 @@ function paraReceita(produto: ProdutoSupabase): Receita {
 }
 
 export type Cardapio = {
-  precosNatal: PrecosNatal;
   /** Todos os cookies — usado na listagem "os sabores" / por capítulo. */
   sabores: Receita[];
   caixa: Receita;
@@ -68,23 +66,16 @@ export async function buscarCardapio(): Promise<Cardapio> {
     const { data, error } = await supabase
       .from("produtos")
       .select(
-        "id, nome, numero_receita, descricao, preco, capitulo, foto_url, qtd_estoque, disponivel, tipo_produto, qtd_cookies_box, acrescimo_box, codigo_natal",
+        "id, nome, numero_receita, descricao, preco, capitulo, foto_url, qtd_estoque, disponivel, tipo_produto, qtd_cookies_box, acrescimo_box",
       )
+      .is("codigo_natal", null)
       .order("numero_receita", { ascending: true });
 
     if (error) throw error;
-    const precosNatal: PrecosNatal = Object.fromEntries(
-      data.filter((p) => p.codigo_natal && (p.preco > 0 || p.codigo_natal.startsWith("natal-cookie-")))
-        .map((p) => [p.codigo_natal, Number(p.preco)]),
-    );
-    if (!Object.keys(precosNatal).some((codigo) => codigo.startsWith("natal-cookie-"))) {
-      delete precosNatal["natal-caixa"];
-    }
-    const regulares = data.filter((p) => !p.codigo_natal);
-    const sabores = regulares.filter((p) => p.tipo_produto === "cookie").map(paraReceita);
-    const caixaProduto = regulares.find((p) => p.tipo_produto === "box");
+    const sabores = data.filter((p) => p.tipo_produto === "cookie").map(paraReceita);
+    const caixaProduto = data.find((p) => p.tipo_produto === "box");
     if (!caixaProduto) {
-      return { precosNatal, sabores, caixa: { ...CAIXA_FALLBACK, status: "esse acabou :(" }, saboresDaCaixa: [] };
+      return { sabores, caixa: { ...CAIXA_FALLBACK, status: "esse acabou :(" }, saboresDaCaixa: [] };
     }
 
     const { data: itensBox, error: itensBoxError } = await supabase
@@ -100,11 +91,10 @@ export async function buscarCardapio(): Promise<Cardapio> {
     const estoque = saboresDaCaixa.reduce((soma, sabor) => soma + (sabor.estoque ?? Infinity), 0);
     if (estoque < (caixa.qtdCookiesBox ?? 1)) caixa.status = "esse acabou :(";
 
-    return { precosNatal, sabores, caixa, saboresDaCaixa };
+    return { sabores, caixa, saboresDaCaixa };
   } catch (err) {
     console.error("Falha ao buscar cardápio no Supabase, usando fallback local:", err);
     return {
-      precosNatal: PRECOS_NATAL_FALLBACK,
       sabores: SABORES_FALLBACK,
       caixa: CAIXA_FALLBACK,
       saboresDaCaixa: SABORES_FALLBACK,

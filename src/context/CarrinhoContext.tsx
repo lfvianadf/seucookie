@@ -50,10 +50,12 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
     try {
       const salvo = window.localStorage.getItem(CHAVE_STORAGE);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- carrega o carrinho persistido uma única vez, no mount
-      if (salvo) setItens(JSON.parse(salvo).map((item: ItemCarrinho) => ({
-        ...item,
-        id: item.composicao ? idDaCaixa(chaveProduto(item), item.composicao) : chaveProduto(item),
-      })));
+      if (salvo) setItens((JSON.parse(salvo) as ItemCarrinho[])
+        .filter((item) => !item.numero.startsWith("natal-"))
+        .map((item) => ({
+          ...item,
+          id: item.composicao ? idDaCaixa(chaveProduto(item), item.composicao) : chaveProduto(item),
+        })));
     } catch {
       // localStorage indisponível — segue com carrinho vazio
     }

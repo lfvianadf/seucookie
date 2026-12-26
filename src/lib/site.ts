@@ -1,4 +1,4 @@
-export const SITE_URL = "https://seucookiebr.com.br";
+export const SITE_URL = "https://www.sigaseucookie.com.br";
 
 export const CONTATO = {
   whatsapp: "5584991160887",
@@ -151,8 +151,5 @@ export function montarMensagemPedido(
     ...linhas,
     "",
     `Total: ${formatarPreco(total)}`,
-    ...(itens.some((item) => item.numero.startsWith("natal-"))
-      ? ["", "Gostaria de combinar a entrega da encomenda de Natal (mínimo de 24h de antecedência)."]
-      : []),
   ].join("\n");
 }

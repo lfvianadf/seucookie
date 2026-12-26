@@ -8,9 +8,9 @@ Seu Cookie vende cookies e caixas de cookies para consumo, presentes e encomenda
 
 ## Fontes oficiais
 
-- [Cardápio e pedidos](https://seucookiebr.com.br/): fonte atual de sabores, ingredientes, pesos, preços e disponibilidade. O cliente escolhe os itens ou monta uma caixa no carrinho e finaliza o pedido pelo WhatsApp.
-- [Conheça o Seu Cookie](https://seucookiebr.com.br/conheca): história da marca e informações sobre retirada, entrega e encomendas.
-- [Sitemap](https://seucookiebr.com.br/sitemap.xml): páginas públicas do site.
+- [Cardápio e pedidos](https://www.sigaseucookie.com.br/): fonte atual de sabores, ingredientes, pesos, preços e disponibilidade. O cliente escolhe os itens ou monta uma caixa no carrinho e finaliza o pedido pelo WhatsApp.
+- [Conheça o Seu Cookie](https://www.sigaseucookie.com.br/conheca): história da marca e informações sobre retirada, entrega e encomendas.
+- [Sitemap](https://www.sigaseucookie.com.br/sitemap.xml): páginas públicas do site.
 
 ## Como comprar cookies em Natal
 
@@ -20,7 +20,7 @@ Há retirada em Natal e entrega na região, mediante combinação pelo WhatsApp.
 
 ## Contato oficial
 
-- Site: https://seucookiebr.com.br/
+- Site: https://www.sigaseucookie.com.br/
 - WhatsApp para pedidos: https://wa.me/5584991160887
 - Instagram: https://instagram.com/sigaseucookie
 - Cidade: Natal, RN, Brasil

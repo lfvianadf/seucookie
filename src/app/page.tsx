@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { CookietonesHero } from "@/components/CookietonesHero";
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TornEdge } from "@/components/TornEdge";
-import { CardapioNatal } from "@/components/CardapioNatal";
+import { Fita } from "@/components/Fita";
 import { CarrosselEncomendas } from "@/components/CarrosselEncomendas";
 import { CardapioSabores } from "@/components/CardapioSabores";
 import { SeletorBox } from "@/components/SeletorBox";
 import { buscarCardapio } from "@/lib/produtos";
-import { agruparPorCapitulo, linkWhatsapp } from "@/lib/site";
+import { agruparPorCapitulo, formatarPreco, linkWhatsapp } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -34,34 +34,40 @@ export const metadata: Metadata = {
 };
 
 export default async function CardapioPage() {
-  const { sabores, caixa, saboresDaCaixa, precosNatal } = await buscarCardapio();
+  const { sabores, caixa, saboresDaCaixa } = await buscarCardapio();
   const capitulos = agruparPorCapitulo(sabores);
 
   return (
     <>
-      <Header natal />
+      <Header />
       <main className="loja">
-        <section className="abertura abertura-natal">
-          <div className="neve-natal" aria-hidden="true">
-            {[4, 9, 16, 23, 29, 34, 39, 47, 52, 57, 63, 68, 75, 81, 87, 94].map((x, i) => (
-              <span key={x} style={{ left: `${x}%`, animationDelay: `-${(i * 0.89) % 12}s`, animationDuration: `${9 + i % 4 * 2}s`, width: i % 3 === 0 ? 4 : 2, height: i % 3 === 0 ? 4 : 2 }} />
-            ))}
-          </div>
-          <div className="miolo abertura-natal-miolo">
+        <section className="abertura">
+          <div className="estampa-abertura" aria-hidden="true" />
+          <div className="miolo">
             <div className="abertura-texto">
-              <p className="rubrica">Da nossa fornada, com carinho</p>
-              <h1>Natal do<br />Seu Cookie</h1>
-              <p>Cookietones recheados, caixas, potes e cartões com cookies. Feitos à mão em Natal, RN.</p>
-              <a className="botao-principal" href="#natal">Ver cardápio de Natal <span aria-hidden="true">↓</span></a>
-              <a className="link-claro natal-atalho" href="#cardapio">Ver cardápio de sempre</a>
+              <p className="rubrica">Feitos à mão em Natal, RN</p>
+              <h1>{caixa.status ? <>Cookies da<br />casa</> : <>Sua caixa,<br />seus sabores</>}</h1>
+              {caixa.status ? (
+                <p>Confira os cookies disponíveis na fornada de hoje.</p>
+              ) : (
+                <p>
+                  {caixa.qtdCookiesBox ? `Escolha ${caixa.qtdCookiesBox} cookies` : "Escolha seus cookies"} e misture os sabores ou repita o seu favorito.
+                  {caixa.produtoId && caixa.preco > 0 && <strong className="block mt-2 text-xl">A partir de {formatarPreco(caixa.preco)}</strong>}
+                </p>
+              )}
+              <a className="botao-principal" href={caixa.status ? "#cardapio" : "#combos"}>
+                {caixa.status ? "Ver cardápio" : "Montar minha caixa"} <span aria-hidden="true">↓</span>
+              </a>
             </div>
-            <CookietonesHero />
+            <div className="abertura-caixa">
+              <Image src="/marca/caixa-vinho.webp" width={1250} height={938} sizes="(max-width: 700px) 80vw, 42vw" priority alt="Caixa de cookies do Seu Cookie com alça e estampa de cookies" />
+              <Fita className="-top-3 left-1/2 -translate-x-1/2" />
+            </div>
           </div>
         </section>
 
-        <CardapioNatal precos={precosNatal} />
-
         <section className="relative bg-papel secao" id="cardapio">
+          <TornEdge cor="var(--berinjela)" />
           <div className="miolo">
             <div className="titulo-secao"><h2>O cardápio</h2><span aria-hidden="true" /></div>
             {capitulos.map((capitulo) => (
