@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TornEdge } from "@/components/TornEdge";
 import { Fita } from "@/components/Fita";
+import { DestaqueSemana } from "@/components/DestaqueSemana";
 import { CarrosselEncomendas } from "@/components/CarrosselEncomendas";
 import { CardapioSabores } from "@/components/CardapioSabores";
 import { SeletorBox } from "@/components/SeletorBox";
-import { buscarCardapio } from "@/lib/produtos";
-import { agruparPorCapitulo, formatarPreco, linkWhatsapp } from "@/lib/site";
+import { buscarCardapio, buscarDestaqueFixo } from "@/lib/produtos";
+import { agruparPorCapitulo, destaqueDaSemana, formatarPreco, linkWhatsapp, rodizioDaSemana } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -34,40 +36,54 @@ export const metadata: Metadata = {
 };
 
 export default async function CardapioPage() {
-  const { sabores, caixa, saboresDaCaixa } = await buscarCardapio();
+  const [{ sabores, caixa, saboresDaCaixa }, fixo] = await Promise.all([
+    buscarCardapio(),
+    buscarDestaqueFixo(),
+  ]);
+  const rodizio = rodizioDaSemana(sabores);
+  // A venda de outro sabor não troca o destaque. Só o ID fica guardado, nunca o preço ou o estoque.
+  const idDaSemana = rodizio.automatico && await unstable_cache(
+    async () => rodizio.automatico?.produtoId,
+    ["destaque", String(rodizio.semana)],
+    { revalidate: 7 * 24 * 60 * 60 },
+  )();
+  const destaque = destaqueDaSemana(rodizio, fixo, idDaSemana);
   const capitulos = agruparPorCapitulo(sabores);
 
   return (
     <>
+      <a className="atalho-cardapio" href="#cardapio">Ir direto ao cardápio</a>
       <Header />
       <main className="loja">
-        <section className="abertura">
-          <div className="estampa-abertura" aria-hidden="true" />
-          <div className="miolo">
-            <div className="abertura-texto">
-              <p className="rubrica">Feitos à mão em Natal, RN</p>
-              <h1>{caixa.status ? <>Cookies da<br />casa</> : <>Sua caixa,<br />seus sabores</>}</h1>
-              {caixa.status ? (
-                <p>Confira os cookies disponíveis na fornada de hoje.</p>
-              ) : (
-                <p>
-                  {caixa.qtdCookiesBox ? `Escolha ${caixa.qtdCookiesBox} cookies` : "Escolha seus cookies"} e misture os sabores ou repita o seu favorito.
-                  {caixa.produtoId && caixa.preco > 0 && <strong className="block mt-2 text-xl">A partir de {formatarPreco(caixa.preco)}</strong>}
-                </p>
-              )}
-              <a className="botao-principal" href={caixa.status ? "#cardapio" : "#combos"}>
-                {caixa.status ? "Ver cardápio" : "Montar minha caixa"} <span aria-hidden="true">↓</span>
-              </a>
+        {destaque ? <DestaqueSemana sabor={destaque} /> : (
+          <section className="abertura">
+            <div className="estampa-abertura" aria-hidden="true" />
+            <div className="miolo">
+              <div className="abertura-texto">
+                <p className="rubrica">Feitos à mão em Natal, RN</p>
+                <h1>{caixa.status ? <>Cookies da<br />casa</> : <>Sua caixa,<br />seus sabores</>}</h1>
+                {caixa.status ? (
+                  <p>Confira os cookies disponíveis na fornada de hoje.</p>
+                ) : (
+                  <p>
+                    {caixa.qtdCookiesBox ? `Escolha ${caixa.qtdCookiesBox} cookies` : "Escolha seus cookies"} e misture os sabores ou repita o seu favorito.
+                    {caixa.produtoId && caixa.preco > 0 && <strong className="block mt-2 text-xl">A partir de {formatarPreco(caixa.preco)}</strong>}
+                  </p>
+                )}
+                <a className="botao-principal" href={caixa.status ? "#cardapio" : "#combos"}>
+                  {caixa.status ? "Ver cardápio" : "Montar minha caixa"} <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <div className="abertura-caixa">
+                <Image src="/marca/caixa-vinho.webp" width={1250} height={938} sizes="(max-width: 700px) 80vw, 42vw" priority alt="Caixa de cookies do Seu Cookie com alça e estampa de cookies" />
+                <Fita className="-top-3 left-1/2 -translate-x-1/2" />
+              </div>
             </div>
-            <div className="abertura-caixa">
-              <Image src="/marca/caixa-vinho.webp" width={1250} height={938} sizes="(max-width: 700px) 80vw, 42vw" priority alt="Caixa de cookies do Seu Cookie com alça e estampa de cookies" />
-              <Fita className="-top-3 left-1/2 -translate-x-1/2" />
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className="relative bg-papel secao" id="cardapio">
-          <TornEdge cor="var(--berinjela)" />
+          <TornEdge cor={destaque ? "var(--massa)" : "var(--berinjela)"} />
           <div className="miolo">
             <div className="titulo-secao"><h2>O cardápio</h2><span aria-hidden="true" /></div>
             {capitulos.map((capitulo) => (

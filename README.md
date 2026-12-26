@@ -9,14 +9,14 @@ npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Abra [http://localhost:3000](http://localhost:3000). Veja como [conectar o cardápio ao CRM e fixar o destaque da semana](./instrucoes.MD#destaque-da-semana).
 
 ## Estrutura
 
-- `src/app/page.tsx` — landing page (hero, nossa história, receitas em destaque, como levar pra casa)
-- `src/app/cardapio/page.tsx` — cardápio completo, por capítulos
+- `src/app/page.tsx` — destaque da semana, cardápio por capítulos, combos e encomendas
+- `src/lib/produtos.ts` — preços, fotos e disponibilidade do cardápio do CRM
 - `src/components/` — componentes visuais próprios (fita, carimbo de receita, flor prensada, selo de status)
-- `src/lib/site.ts` — dados de contato (WhatsApp/Instagram) e das receitas — **edite aqui para trocar o cardápio real**
+- `src/lib/site.ts` — rodízio semanal, contatos e dados de contingência
 - `src/app/globals.css` — tokens de cor (`papel`, `berinjela`, `massa`, `rosa`, `salvia`, `ameixa`) e textura de papel
 
 ## Pendências antes de publicar

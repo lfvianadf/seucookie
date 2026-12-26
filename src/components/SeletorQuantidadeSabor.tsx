@@ -1,22 +1,39 @@
 "use client";
 
 import { ContadorQuantidade } from "./ContadorQuantidade";
+import { IconeCesta } from "./IconeCesta";
 import { useCarrinho } from "@/context/CarrinhoContext";
-import { chaveProduto, type Receita } from "@/lib/site";
+import { chaveProduto, formatarPreco, type Receita } from "@/lib/site";
 
-export function SeletorQuantidadeSabor({ sabor }: { sabor: Receita }) {
-  const { itens, adicionarSabor, alterarQuantidade } = useCarrinho();
+export function SeletorQuantidadeSabor({ sabor, destaque = false }: { sabor: Receita; destaque?: boolean }) {
+  const { itens, adicionarSabor, alterarQuantidade, abrirCarrinho } = useCarrinho();
   const id = chaveProduto(sabor);
   const quantidade = itens.find((item) => item.id === id)?.quantidade ?? 0;
   const limite = sabor.estoque != null && quantidade >= sabor.estoque;
+  const adicionar = destaque && !quantidade;
   return (
-    <div className="passador">
-      {quantidade > 0 && (
-        <button type="button" onClick={() => alterarQuantidade(id, -1)} aria-label={`Diminuir ${sabor.nome}`}>−</button>
+    <>
+      <div className={adicionar ? undefined : "passador"}>
+        {destaque && (
+          <span className="sr-only" role="status">Quantidade de {sabor.nome} no pedido, {quantidade}.</span>
+        )}
+        {quantidade > 0 && (
+          <button type="button" onClick={() => alterarQuantidade(id, -1)} aria-label={`Diminuir ${sabor.nome}`}>−</button>
+        )}
+        <ContadorQuantidade valor={quantidade} oculto={quantidade === 0} />
+        <button type="button" onClick={() => adicionarSabor(sabor)} disabled={sabor.status === "esse acabou :(" || limite}
+          className={adicionar ? "botao-principal" : undefined}
+          aria-label={adicionar ? undefined : `${quantidade ? "Aumentar" : "Adicionar"} ${sabor.nome}`}>
+          {adicionar ? (
+            <><IconeCesta className="size-5" /> Adicionar ao pedido <span aria-hidden="true">·</span> {formatarPreco(sabor.preco)}</>
+          ) : "+"}
+        </button>
+      </div>
+      {destaque && quantidade > 0 && (
+        <button className="botao-principal" type="button" aria-haspopup="dialog" onClick={abrirCarrinho}>
+          <IconeCesta className="size-5" /> Ver pedido
+        </button>
       )}
-      <ContadorQuantidade valor={quantidade} oculto={quantidade === 0} />
-      <button type="button" onClick={() => adicionarSabor(sabor)} disabled={Boolean(sabor.status) || limite}
-        aria-label={`${quantidade ? "Aumentar" : "Adicionar"} ${sabor.nome}`}>+</button>
-    </div>
+    </>
   );
 }

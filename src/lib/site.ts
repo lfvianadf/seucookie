@@ -35,6 +35,29 @@ export type Receita = {
 
 export const CAPITULO_PADRAO = "os sabores";
 
+// A semana da loja começa na segunda à meia-noite em Natal (UTC-3).
+const SEGUNDA_BASE = Date.parse("2020-01-06T00:00:00-03:00");
+
+export function rodizioDaSemana(sabores: Receita[], agora = Date.now()) {
+  const semana = Math.floor((agora - SEGUNDA_BASE) / (7 * 24 * 60 * 60 * 1000));
+  const disponiveis = sabores.filter((sabor) =>
+    sabor.produtoId && !sabor.ehCaixa && sabor.preco > 0 &&
+    sabor.status !== "esse acabou :(" && (sabor.estoque == null || sabor.estoque > 0)
+  );
+  const automatico = disponiveis.length ? disponiveis.at(semana % disponiveis.length) : undefined;
+  return { semana, disponiveis, automatico };
+}
+
+export function destaqueDaSemana(
+  { disponiveis, automatico }: ReturnType<typeof rodizioDaSemana>,
+  fixo?: string | null,
+  idDaSemana?: string,
+) {
+  return disponiveis.find((sabor) => sabor.produtoId === fixo)
+    ?? disponiveis.find((sabor) => sabor.produtoId === idDaSemana)
+    ?? automatico;
+}
+
 /** Agrupa os sabores por capítulo, preservando a ordem de chegada (já vem ordenado por número). */
 export function agruparPorCapitulo(sabores: Receita[]) {
   const grupos = new Map<string, Receita[]>();

@@ -4,7 +4,7 @@ import { BotaoCarrinho } from "./BotaoCarrinho";
 
 export function Header() {
   return (
-    <header className="cabecalho">
+    <header className="cabecalho nav">
       <div className="miolo flex items-center justify-between gap-3">
         <Link href="/" aria-label="Seu Cookie, início">
           <Image src="/marca/logo-bege.webp" alt="Seu Cookie" width={90} height={72} priority className="logo-cabecalho" />

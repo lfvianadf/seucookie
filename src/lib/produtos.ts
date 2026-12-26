@@ -56,6 +56,12 @@ export type Cardapio = {
   saboresDaCaixa: Receita[];
 };
 
+export async function buscarDestaqueFixo(): Promise<string | null> {
+  const { data, error } = await supabase.from("destaque_site").select("produto_id").maybeSingle();
+  if (error) console.error("Falha ao consultar o destaque, usando rodízio:", error.code);
+  return data?.produto_id ?? null;
+}
+
 /**
  * Busca o cardápio no Supabase. Se a consulta falhar, usa o
  * fallback local (src/lib/site.ts) — a loja nunca fica com tela em branco
