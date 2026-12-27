@@ -37,10 +37,7 @@ const DESCRICAO =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: TITULO_PADRAO,
-    template: "%s — seu cookie",
-  },
+  title: "seu cookie",
   description: DESCRICAO,
   keywords: [
     "cookie em Natal",
@@ -90,9 +87,10 @@ const jsonLd = {
   alternateName: "Seu Cookie Natal",
   description: DESCRICAO,
   url: SITE_URL,
+  logo: `${SITE_URL}/mascote-logo.png`,
   image: `${SITE_URL}/marca/caixa-vinho.webp`,
   telephone: `+${CONTATO.whatsapp}`,
-  hasMenu: `${SITE_URL}/`,
+  hasMenu: `${SITE_URL}/#cardapio`,
   areaServed: {
     "@type": "City",
     name: "Natal",

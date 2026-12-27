@@ -15,17 +15,20 @@ const DESCRICAO =
   "Um caderno de receitas de família que virou loja. A história por trás do seu cookie, em Natal (RN).";
 
 export const metadata: Metadata = {
-  title: TITULO,
   description: DESCRICAO,
   alternates: {
     canonical: "/conheca",
   },
   openGraph: {
+    type: "website",
+    siteName: "seu cookie",
+    locale: "pt_BR",
     url: "/conheca",
     title: `${TITULO} — seu cookie`,
     description: DESCRICAO,
   },
   twitter: {
+    card: "summary_large_image",
     title: `${TITULO} — seu cookie`,
     description: DESCRICAO,
   },

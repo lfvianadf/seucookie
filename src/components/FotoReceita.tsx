@@ -62,7 +62,7 @@ export function FotoReceita({
         data-foto={comFoto || undefined}
         className={`${arte ? "foto-ampliavel" : "borda-picote"} relative aspect-square w-16 shrink-0 overflow-hidden bg-massa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rosa ${className}`}
       >
-        <Image src={imagem} alt="" width={540} height={comFoto ? 720 : 540} sizes={sizes} onError={aoFalhar}
+        <Image src={imagem} alt={comFoto ? nome : ""} width={540} height={comFoto ? 720 : 540} sizes={sizes} onError={aoFalhar}
           className={`absolute inset-0 size-full ${arte ? "object-contain" : "object-cover"}`} />
         {videoSrc && (
           <span className="absolute bottom-4 left-4 rounded-sm bg-papel px-4 py-2 font-manuscrita text-2xl text-berinjela shadow-sm">

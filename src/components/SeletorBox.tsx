@@ -27,6 +27,8 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
   // número fixo de cookies exigido pela box, ou null = composição livre
   const alvo = caixa.qtdCookiesBox ?? null;
   const pronta = alvo != null ? total === alvo : total > 0;
+  const faltam = alvo == null ? 0 : alvo - total;
+  const acao = faltam === 1 ? "Falta 1 cookie" : faltam > 1 ? `Faltam ${faltam} cookies` : "Adicionar caixa";
 
   const composicaoAtual: ComposicaoCaixa[] = sabores
     .filter((s) => contagens[chaveProduto(s)] > 0)
@@ -85,7 +87,7 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
             <p>{adicionada ? "Caixa no carrinho" : progresso}</p>
             {total > 0 && (
               <p className="sabores-escolhidos">
-                {composicaoAtual.map((item) => `${item.quantidade}× ${item.nome}`).join(" · ")}
+                {composicaoAtual.map((item) => `${item.quantidade}×\u00a0${item.nome}`).join(" · ")}
               </p>
             )}
             {!adicionada && <strong><span className="sr-only">Valor da caixa </span>{preco}</strong>}
@@ -112,7 +114,7 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
                 <span className="flex min-w-0 flex-wrap items-center gap-2 font-titulo text-lg text-berinjela">
                   {sabor.nome}
                   {Boolean(sabor.acrescimoBox) && (
-                    <span className="font-corpo text-xs font-bold text-berinjela">
+                    <span className="font-corpo text-sm font-bold text-berinjela">
                       + {formatarPreco(sabor.acrescimoBox!)}
                     </span>
                   )}
@@ -154,7 +156,7 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
           disabled={!pronta}
           className="botao-principal mt-5 w-full justify-between"
         >
-          <span>Adicionar caixa</span> <strong>{preco}</strong>
+          <span>{acao}</span> <strong>{preco}</strong>
         </button>
       </div>
     </div>

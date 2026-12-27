@@ -71,3 +71,52 @@ export function montarCardapio(produtos: Produto[]) {
   });
   return { sabores, caixas };
 }
+
+// O menu dos buscadores recebe apenas as seções que a loja vai renderizar.
+export function dadosDoCardapio(
+  site: string,
+  capitulos: { titulo: string; receitas: Receita[] }[],
+  caixas: ReturnType<typeof montarCardapio>["caixas"],
+) {
+  if (!capitulos.length && !caixas.length) return null;
+
+  function item(receita: Receita) {
+    const caixa = receita.ehCaixa;
+    const esgotado = receita.status === "esse acabou :(";
+    const preco = { price: receita.preco.toFixed(2), priceCurrency: "BRL" };
+    const foto = !caixa && receita.foto && fotoDoCardapio(receita.foto, "");
+    const nome = caixa && caixas.length === 1 && receita.produtoId !== "natal-caixa"
+      ? receita.qtdCookiesBox ? `Caixa de ${receita.qtdCookiesBox} cookies` : "Caixa de cookies"
+      : receita.nome;
+    return {
+      "@type": "MenuItem",
+      name: nome,
+      description: receita.ingredientes || undefined,
+      image: foto ? new URL(foto, site).href : undefined,
+      offers: {
+        "@type": "Offer",
+        url: `${site}/#${caixa ? "combos" : "cardapio"}`,
+        availability: `https://schema.org/${esgotado ? "OutOfStock" : "InStock"}`,
+        ...(!caixa ? preco : !esgotado && {
+          priceSpecification: { "@type": "PriceSpecification", name: "Preço base da caixa", ...preco },
+        }),
+      },
+    };
+  }
+
+  const secoes = capitulos.map(({ titulo, receitas }) => ({
+    "@type": "MenuSection", name: titulo, hasMenuItem: receitas.map(item),
+  }));
+  if (caixas.length) secoes.push({
+    "@type": "MenuSection", name: "Monte sua caixa", hasMenuItem: caixas.map(({ caixa }) => item(caixa)),
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": `${site}/#cardapio`,
+    name: "Cardápio do seu cookie em Natal (RN)",
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${site}/#seu-cookie` },
+    hasMenuSection: secoes,
+  };
+}

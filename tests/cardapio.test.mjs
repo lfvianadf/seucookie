@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { fotoDoCardapio, montarCardapio } from "../src/lib/cardapio.ts";
-import { calcularPrecoBox, rodizioDaSemana } from "../src/lib/site.ts";
+import { dadosDoCardapio, fotoDoCardapio, montarCardapio } from "../src/lib/cardapio.ts";
+import { agruparPorCapitulo, calcularPrecoBox, rodizioDaSemana, SITE_URL } from "../src/lib/site.ts";
 
 const cookie = {
   id: "sabor", nome: "Churros", numero_receita: 4, preco: 12.9, canal: "varejo",
@@ -35,11 +35,42 @@ test("a edição no prato acompanha o arquivo e cede lugar a novas fotos do CRM"
 test("No site tira e recoloca o sabor na vitrine, no destaque e na montagem da caixa", () => {
   for (const disponivel of [true, false, true]) {
     const { sabores, caixas } = montarCardapio([{ ...cookie, disponivel }, caixa]);
+    const menu = dadosDoCardapio(SITE_URL, agruparPorCapitulo(sabores), caixas);
+    const itens = menu.hasMenuSection.flatMap((secao) => secao.hasMenuItem);
+    assert.equal(itens.some((item) => item.name === cookie.nome), disponivel);
+    assert.equal(itens.at(-1).offers.availability, `https://schema.org/${disponivel ? "InStock" : "OutOfStock"}`);
+    assert.equal(itens.at(-1).offers.priceSpecification?.price, disponivel ? "39.90" : undefined);
     assert.equal(sabores.length, Number(disponivel));
     assert.equal(rodizioDaSemana(sabores).automatico?.produtoId, disponivel ? cookie.id : undefined);
     assert.deepEqual(caixas[0].sabores, sabores);
     assert.equal(Boolean(caixas[0].caixa.status), !disponivel);
   }
+});
+
+test("o menu para busca reproduz os preços, as fotos no prato e o estoque, sem expor cadastros ocultos", (t) => {
+  const original = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://catalogo.example";
+  t.after(() => {
+    if (original == null) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = original;
+  });
+  const foto_url = "https://catalogo.example/storage/v1/object/public/seucookie/produtos/6fa87dad-5a5b-4769-a051-6266aab1ad8f.jpeg";
+  const { sabores, caixas } = montarCardapio([
+    { ...cookie, foto_url }, { ...cookie, id: "outro", nome: "Outro", qtd_estoque: 0 },
+    { ...cookie, id: "oculto", arquivado: true }, { ...natal, disponivel: false }, mini,
+    { ...caixa, foto_url: "https://catalogo.example/foto-de-cinco-cookies.jpg" },
+  ]);
+  const menu = dadosDoCardapio(SITE_URL, agruparPorCapitulo(sabores), caixas);
+  const itens = menu.hasMenuSection.flatMap((secao) => secao.hasMenuItem);
+  assert.deepEqual(itens.map((item) => item.name), ["Churros", "Outro", "Caixa de 4 cookies"]);
+  assert.equal(itens[0].image, `${SITE_URL}/cardapio/churros.webp`);
+  assert.equal(itens[0].offers.price, "12.90");
+  assert.equal(itens[0].offers.priceCurrency, "BRL");
+  assert.equal(itens[1].offers.availability, "https://schema.org/OutOfStock");
+  assert.equal(itens[2].image, undefined);
+  assert.equal(itens[2].offers.price, undefined);
+  assert.equal(itens[2].offers.priceSpecification.name, "Preço base da caixa");
+  assert.equal(dadosDoCardapio(SITE_URL, [], []), null);
 });
 
 test("oculta repasses, caixas desativadas e itens sem preço, sem inventar produtos", () => {

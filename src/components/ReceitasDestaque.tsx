@@ -22,14 +22,13 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
         </h2>
         <TracoManuscrito className="ml-4 mt-1 h-3 w-32 sm:ml-10" />
         <p className="ml-4 mt-3 font-corpo text-ameixa sm:ml-10">
-          confira o cardápio e faça seu pedido{" "}
           <Link
-            href="/"
+            href="/#cardapio"
             className="font-bold text-berinjela underline decoration-rosa decoration-2 underline-offset-4"
           >
-            aqui
+            confira o cardápio de cookies
           </Link>
-          .
+          {" "}e faça seu pedido.
         </p>
 
         <ul className="mt-10 divide-y divide-berinjela/15 border-y border-berinjela/15">

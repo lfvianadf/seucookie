@@ -10,6 +10,8 @@ A página inicial e `/conheca` consultam o CRM a cada carregamento. O controle *
 
 A loja exibe as opções natalinas liberadas no CRM, sem ativar uma campanha fixa. São feitas sob demanda e ficam fora do destaque semanal. A caixa natalina precisa de pelo menos um sabor habilitado. Os códigos `natal-cookie-*` são exclusivos da composição e nunca aparecem como avulsos. O checkout usa `codigo_natal` para esses produtos e o UUID para os demais. O número da receita é apenas visual.
 
+O cardápio que os buscadores recebem em JSON-LD vem de `dadosDoCardapio`, com os mesmos sabores, fotos, preços e disponibilidade da vitrine. A caixa informa o preço base. Ao desativar um produto no CRM, ele sai também desses dados no próximo carregamento. Os resultados de busca podem demorar a refletir a mudança. Mantenha `public/llms.txt` sem preços fixos e com links para as seções da loja.
+
 ## Destaque da semana
 
 A abertura da página inicial alterna entre os cookies disponíveis na ordem do cardápio. A semana começa na segunda-feira à meia-noite em Natal (UTC−3). O cache semanal guarda só o UUID escolhido. O preço e o estoque continuam vindo do cardápio.

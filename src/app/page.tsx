@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import Image from "next/image";
+import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TornEdge } from "@/components/TornEdge";
@@ -9,8 +10,9 @@ import { DestaqueSemana } from "@/components/DestaqueSemana";
 import { CarrosselEncomendas } from "@/components/CarrosselEncomendas";
 import { CardapioSabores } from "@/components/CardapioSabores";
 import { SeletorBox } from "@/components/SeletorBox";
+import { dadosDoCardapio } from "@/lib/cardapio";
 import { buscarCardapio, buscarDestaqueFixo } from "@/lib/produtos";
-import { agruparPorCapitulo, destaqueDaSemana, formatarPreco, linkWhatsapp, rodizioDaSemana } from "@/lib/site";
+import { agruparPorCapitulo, destaqueDaSemana, formatarPreco, linkWhatsapp, rodizioDaSemana, SITE_URL } from "@/lib/site";
 
 // O controle “No site” do CRM vale já no próximo carregamento.
 export const revalidate = 0;
@@ -20,17 +22,20 @@ const DESCRICAO =
   "Seu Cookie: cookies artesanais e recheados em Natal (RN). Confira o cardápio, monte sua caixa e peça pelo WhatsApp. Entrega e retirada a combinar.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITULO} — seu cookie` },
   description: DESCRICAO,
   alternates: {
     canonical: "/",
   },
   openGraph: {
+    type: "website",
+    siteName: "seu cookie",
+    locale: "pt_BR",
     url: "/",
     title: `${TITULO} — seu cookie`,
     description: DESCRICAO,
   },
   twitter: {
+    card: "summary_large_image",
     title: `${TITULO} — seu cookie`,
     description: DESCRICAO,
   },
@@ -51,9 +56,18 @@ export default async function CardapioPage() {
   )();
   const destaque = destaqueDaSemana(rodizio, fixo, idDaSemana);
   const capitulos = agruparPorCapitulo(sabores);
+  const cardapio = dadosDoCardapio(SITE_URL, capitulos, caixas);
+  const precos = rodizio.disponiveis.map((sabor) => sabor.preco);
+  const menor = Math.min(...precos);
+  const maior = Math.max(...precos);
 
   return (
     <>
+      {cardapio && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify(cardapio).replace(/</g, "\\u003c"),
+        }} />
+      )}
       <a className="atalho-cardapio" href="#cardapio">Ir direto ao cardápio</a>
       <Header naLoja temCombos={caixas.length > 0} />
       <main className="loja">
@@ -137,23 +151,31 @@ export default async function CardapioPage() {
             <CarrosselEncomendas />
           </div>
         </section>
-        <section className="relative bg-papel secao perguntas">
+        <section className="relative bg-papel secao perguntas" id="como-pedir">
           <TornEdge cor="var(--berinjela)" />
           <div className="miolo">
-            <h2 className="titulo-grande">Como pedir seu cookie em Natal</h2>
+            <h2 className="titulo-grande">Cookies artesanais em Natal (RN)</h2>
+            {precos.length > 0 && (
+              <p className="mt-4 max-w-2xl">
+                {menor === maior
+                  ? `O cookie avulso custa ${formatarPreco(menor)}.`
+                  : `Os cookies avulsos custam de ${formatarPreco(menor)} a ${formatarPreco(maior)}, conforme o sabor.`}
+                {caixa?.qtdCookiesBox && ` A caixa com ${caixa.qtdCookiesBox} cookies tem preço base de ${formatarPreco(caixa.preco)}. Confira os adicionais ao escolher os sabores.`}
+              </p>
+            )}
             <dl>
               <div>
-                <dt className="font-bold">Como comprar?</dt>
+                <dt className="font-bold">Como faço o pedido?</dt>
                 <dd>
-                  Escolha os cookies, informe seu nome e WhatsApp e confirme o pedido no carrinho.
-                  Na conversa, combine o pagamento e a entrega ou retirada.
+                  Escolha os cookies e confirme o pedido no carrinho com seu nome e WhatsApp.
+                  Depois, envie a mensagem pelo WhatsApp para combinar o pagamento.
                 </dd>
               </div>
               <div>
                 <dt className="font-bold">Tem entrega e retirada em Natal?</dt>
                 <dd>
-                  Sim. Combine pelo WhatsApp a retirada em Natal ou a entrega
-                  na região, confirmando seu endereço, taxa e horário.
+                  Sim. Para receber em casa, mande seu endereço pelo WhatsApp para confirmar a taxa e o horário.
+                  Se preferir retirar em Natal, a gente combina o local e a hora por lá.
                 </dd>
               </div>
               <div>
@@ -164,9 +186,14 @@ export default async function CardapioPage() {
                 </dd>
               </div>
             </dl>
-            <a className="botao-principal voltar-cardapio" href="#cardapio">
-              Voltar ao cardápio <span aria-hidden="true">↑</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a className="botao-principal voltar-cardapio" href="#cardapio">
+                Voltar ao cardápio <span aria-hidden="true">↑</span>
+              </a>
+              <Link className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href="/conheca">
+                Conheça a história do seu cookie
+              </Link>
+            </div>
           </div>
         </section>
       </main>

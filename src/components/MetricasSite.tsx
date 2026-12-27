@@ -82,8 +82,10 @@ export function MetricasSite() {
       {opcao === "pendente" && createPortal(
         <aside aria-label="Preferências de privacidade" data-privacidade className="aviso-medicao">
           <div className="miolo">
-            <span>Podemos medir visitas, cliques e pedidos para melhorar a loja?</span>
-            <button type="button" className="detalhes-medicao" onClick={() => dialogo.current?.showModal()}>Saiba mais</button>
+            <button type="button" className="detalhes-medicao" aria-haspopup="dialog" onClick={() => dialogo.current?.showModal()}>
+              Podemos medir visitas, cliques e pedidos<span className="hidden md:inline"> para melhorar a loja</span>?{" "}
+              <span className="whitespace-nowrap underline underline-offset-2">Saiba mais</span>
+            </button>
             {botoes}
           </div>
         </aside>, document.body)}

@@ -8,13 +8,16 @@ Seu Cookie vende cookies e caixas de cookies para consumo, presentes e encomenda
 
 ## Fontes oficiais
 
-- [Cardápio e pedidos](https://www.sigaseucookie.com.br/): fonte atual de sabores, ingredientes, pesos, preços e disponibilidade. O cliente escolhe os itens ou monta uma caixa no carrinho e finaliza o pedido pelo WhatsApp.
+- [Cardápio e preços](https://www.sigaseucookie.com.br/#cardapio) traz os sabores, descrições, preços e disponibilidade atuais.
+- [Monte sua caixa](https://www.sigaseucookie.com.br/#combos) mostra quantos cookies cabem na caixa, os sabores disponíveis e os adicionais. O valor final depende da composição.
+- [Encomendas](https://www.sigaseucookie.com.br/#encomendas) para aniversários, presentes e empresas têm orçamento pelo WhatsApp.
+- [Pedidos, entrega e retirada em Natal](https://www.sigaseucookie.com.br/#como-pedir) explica como comprar.
 - [Conheça o Seu Cookie](https://www.sigaseucookie.com.br/conheca): história da marca e informações sobre retirada, entrega e encomendas.
 - [Sitemap](https://www.sigaseucookie.com.br/sitemap.xml): páginas públicas do site.
 
 ## Como comprar cookies em Natal
 
-O pedido é montado no carrinho do site e enviado pelo WhatsApp. O pagamento é combinado na conversa; não há pagamento online com cartão no site.
+O cliente confirma o pedido no carrinho do site com nome e WhatsApp. Depois, envia a mensagem pelo WhatsApp para combinar o pagamento e a entrega ou retirada.
 
 Há retirada em Natal e entrega na região, mediante combinação pelo WhatsApp. Endereço de retirada, área atendida, taxa, prazo e horário devem ser confirmados diretamente com a marca. Encomendas para festas e presentes também são combinadas pelo WhatsApp.
 
