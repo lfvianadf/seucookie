@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CarimboReceita } from "./CarimboReceita";
 import { adesivoDoSabor } from "@/lib/adesivos";
 import { FotoReceita } from "./FotoReceita";
@@ -22,12 +21,13 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
         </h2>
         <TracoManuscrito className="ml-4 mt-1 h-3 w-32 sm:ml-10" />
         <p className="ml-4 mt-3 font-corpo text-ameixa sm:ml-10">
-          <Link
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- O link nativo mantém a rolagem suave ou reduzida do menu ao trocar de página. */}
+          <a
             href="/#cardapio"
             className="font-bold text-berinjela underline decoration-rosa decoration-2 underline-offset-4"
           >
             confira o cardápio de cookies
-          </Link>
+          </a>
           {" "}e faça seu pedido.
         </p>
 
