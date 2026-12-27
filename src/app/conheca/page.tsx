@@ -40,7 +40,7 @@ export default async function ConhecaPage() {
       <main>
         <Hero />
         <NossaHistoria />
-        <ReceitasDestaque receitas={[...sabores, ...caixas.map(({ caixa }) => caixa)]} />
+        <ReceitasDestaque receitas={sabores} />
         <ComoLevar />
       </main>
       <Footer />

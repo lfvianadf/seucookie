@@ -33,22 +33,21 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
         </p>
 
         <ul className="mt-10 divide-y divide-berinjela/15 border-y border-berinjela/15">
-          {receitas.map((receita, i) => {
+          {receitas.map((receita) => {
             const esgotado = Boolean(receita.status);
             return (
               <li
                 key={receita.produtoId ?? receita.nome}
-                className={`flex items-center gap-5 py-5 ${
-                  i % 2 === 0 ? "sm:pl-0" : "pl-6 sm:pl-10"
-                } ${esgotado ? "opacity-60" : ""}`}
+                className={`grid grid-cols-[clamp(92px,28vw,136px)_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[136px_minmax(0,1fr)_auto] sm:gap-x-9 sm:py-7 ${esgotado ? "opacity-60" : ""}`}
               >
-                <div className="relative w-16 shrink-0">
+                <div className="relative row-span-2 sm:row-span-1">
                   <FotoReceita
                     arte
                     nome={receita.nome}
                     foto={receita.foto}
-                    src={receita.ehCaixa ? "/marca/caixa-vinho.webp" : adesivoDoSabor(receita.nome) ?? "/marca/logo.webp"}
-                    className={`-rotate-2 ${esgotado ? "grayscale" : ""}`}
+                    src={adesivoDoSabor(receita.nome) ?? "/marca/logo.webp"}
+                    sizes="(min-width: 488px) 136px, 28vw"
+                    className={esgotado ? "grayscale" : ""}
                   />
                   {receita.numero !== "—" && <div className="pointer-events-none absolute bottom-0 -right-3 hidden sm:block sm:-bottom-5 sm:-right-5">
                     <CarimboReceita numero={receita.numero} className="bg-papel" />
@@ -56,22 +55,22 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    {receita.numero !== "—" && <span className="font-titulo text-2xl text-berinjela sm:hidden">
+                    {receita.numero !== "—" && <span className="font-manuscrita text-xl leading-none text-ameixa sm:hidden">
                       nº {receita.numero}
                     </span>}
                     {receita.status && (
                       <SeloStatus variante="esgotado">{receita.status}</SeloStatus>
                     )}
                   </div>
-                  <h3 className="mt-1 block font-corpo text-xs font-bold uppercase tracking-wide text-ameixa">
+                  <h3 className="mt-1 font-titulo text-xl leading-tight [overflow-wrap:anywhere] sm:text-2xl">
                     {receita.nome}
                   </h3>
-                  <p className="mt-1 font-corpo text-sm text-ameixa">
+                  <p className="mt-1 font-corpo text-sm text-ameixa sm:text-base">
                     {receita.ingredientes}
                     {receita.peso ? ` · ${receita.peso}` : ""}
                   </p>
                 </div>
-                <span className="font-corpo text-lg font-bold text-berinjela sm:text-rosa">
+                <span className="col-start-2 font-corpo text-lg font-bold text-berinjela sm:col-start-3 sm:row-start-1">
                   {formatarPreco(receita.preco)}
                 </span>
               </li>

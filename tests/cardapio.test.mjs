@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { montarCardapio } from "../src/lib/cardapio.ts";
+import { fotoDoCardapio, montarCardapio } from "../src/lib/cardapio.ts";
 import { calcularPrecoBox, rodizioDaSemana } from "../src/lib/site.ts";
 
 const cookie = {
@@ -19,6 +19,18 @@ const natal = {
   ...caixa, id: "caixa-natal", codigo_natal: "natal-caixa", qtd_cookies_box: 6,
   produto_box_itens: [{ cookie_id: mini.id }, { cookie_id: cookie.id }],
 };
+
+test("a edição no prato acompanha o arquivo e cede lugar a novas fotos do CRM", () => {
+  const original = "https://catalogo.example/storage/v1/object/public/seucookie/produtos/dff55b46-20d6-4d06-8867-80789422abc9.jpg";
+  const nova = original.replace(/[^/]+$/, "nova.webp");
+  const adesivo = "/marca/nutella.webp";
+  const noPrato = fotoDoCardapio(original, adesivo);
+  assert.equal(noPrato, "/cardapio/nutella.webp");
+  assert.equal(fotoDoCardapio(original, adesivo, noPrato), original);
+  assert.equal(fotoDoCardapio(original, adesivo, original), adesivo);
+  assert.equal(fotoDoCardapio(nova, adesivo), nova);
+  assert.equal(fotoDoCardapio(undefined, adesivo), adesivo);
+});
 
 test("No site tira e recoloca o sabor na vitrine, no destaque e na montagem da caixa", () => {
   for (const disponivel of [true, false, true]) {
@@ -53,6 +65,8 @@ test("usa apenas os vínculos e acréscimos da box, mesmo com números de receit
   const outro = { ...cookie, id: "outro", nome: "Outro" };
   const { caixas } = montarCardapio([cookie, outro, caixa, { ...caixa, id: "sem-saldo", qtd_cookies_box: 5 }]);
   assert.equal(caixas[0].caixa.produtoId, caixa.id);
+  assert.equal(caixas[0].caixa.numero, "—");
+  assert.equal(caixas[0].sabores[0].numero, "04");
   assert.deepEqual(caixas[0].sabores.map(s => s.produtoId), [cookie.id]);
   assert.equal(caixas[1].caixa.status, "esse acabou :(");
   assert.equal(calcularPrecoBox(caixa.preco, [{ produtoId: cookie.id, quantidade: 4 }], caixas[0].sabores).toFixed(2), "47.86");

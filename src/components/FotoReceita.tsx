@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { FotoProduto } from "./FotoProduto";
+import { fotoDoCardapio } from "@/lib/cardapio";
 
 type FotoReceitaProps = {
   className?: string;
@@ -15,7 +15,7 @@ type FotoReceitaProps = {
   arte?: boolean;
 };
 
-/** Thumbnail de receita, com borda tracejada de caderno. Clicar expande a foto em tela cheia. */
+/** Mantém a cena da foto tanto na lista quanto na ampliação. */
 export function FotoReceita({
   className = "",
   sizes = "4rem",
@@ -27,8 +27,9 @@ export function FotoReceita({
   arte = false,
 }: FotoReceitaProps) {
   const [erroFoto, setErroFoto] = useState<string>();
-  const imagem = foto && foto !== erroFoto ? foto : src;
-  const aoFalhar = imagem !== src ? () => setErroFoto(foto) : undefined;
+  const imagem = fotoDoCardapio(foto, src, erroFoto);
+  const comFoto = imagem !== src;
+  const aoFalhar = comFoto ? () => setErroFoto(imagem) : undefined;
   const [aberta, setAberta] = useState(false);
   const [reproduzir, setReproduzir] = useState(false);
   const [erroVideo, setErroVideo] = useState(false);
@@ -58,13 +59,11 @@ export function FotoReceita({
         }}
         aria-label={videoSrc ? `Ver ${nome} por dentro` : `Ampliar foto de ${nome}`}
         aria-haspopup="dialog"
-        className={`${arte ? "adesivo-ampliavel" : "borda-picote"} relative aspect-square w-16 shrink-0 overflow-hidden bg-massa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rosa ${className}`}
+        data-foto={comFoto || undefined}
+        className={`${arte ? "foto-ampliavel" : "borda-picote"} relative aspect-square w-16 shrink-0 overflow-hidden bg-massa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rosa ${className}`}
       >
-        {arte ? (
-          <FotoProduto src={imagem} alt="" sizes={sizes} onError={aoFalhar} />
-        ) : (
-          <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
-        )}
+        <Image src={imagem} alt="" fill sizes={sizes} onError={aoFalhar}
+          className={arte ? "object-contain" : "object-cover"} />
         {videoSrc && (
           <span className="absolute bottom-4 left-4 rounded-sm bg-papel px-4 py-2 font-manuscrita text-2xl text-berinjela shadow-sm">
             ver por dentro ↗
@@ -130,7 +129,7 @@ export function FotoReceita({
             </>
           ) : (
             <>
-              <div className="relative aspect-square w-full">
+              <div className={`relative w-full ${comFoto ? "aspect-[3/4] max-h-[calc(100dvh-7rem)]" : "aspect-square"}`}>
                 <Image src={imagem} alt={nome} fill sizes="(min-width: 640px) 32rem, 100vw" className="object-contain" onError={aoFalhar} />
               </div>
               {erroVideo && (

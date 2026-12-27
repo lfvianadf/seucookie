@@ -258,14 +258,16 @@ button:disabled { cursor: default; }
 .capitulo { margin-top: 32px; }
 .capitulo > .rubrica { margin-bottom: 10px; }
 .grade-sabores { display: grid; }
-.receita { display: grid; grid-template-columns: clamp(70px, 21vw, 100px) 1fr; align-items: start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--linha); }
-.receita-arte { display: grid; justify-items: center; align-content: center; gap: 6px; }
-.adesivo-ampliavel { display: block; width: 100%; background: transparent; }
+.receita { display: grid; grid-template-columns: clamp(96px, 32vw, 156px) minmax(0, 1fr); align-items: start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--linha); }
+.receita-arte { position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; }
+.foto-ampliavel { display: block; width: 100%; background: transparent; }
+.foto-ampliavel[data-foto] { aspect-ratio: 3/4; border-radius: 4px; background: var(--massa); }
 @media (prefers-reduced-motion: no-preference) {
-  .adesivo-ampliavel img { transition: scale .2s ease; }
-  .adesivo-ampliavel:hover img { scale: 1.025; }
+  .foto-ampliavel img { transition: scale .2s ease; }
+  .foto-ampliavel:hover img { scale: 1.02; }
 }
-.receita-numero { font-family: var(--font-caveat), cursive; font-size: 1.2rem; color: var(--ameixa); }
+.receita-numero { pointer-events: none; font-family: var(--font-caveat), cursive; font-size: 1.2rem; color: var(--ameixa); }
+.receita-arte:has([data-foto]) .receita-numero { position: absolute; top: 5px; left: 9px; line-height: 1; color: var(--berinjela); }
 .monograma { display: grid; place-items: center; aspect-ratio: 1; width: 100%; background: var(--massa); color: var(--berinjela); font: 3rem var(--font-epoche), serif; border-radius: 50%; }
 .receita-texto { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .receita h4 { font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.13; overflow-wrap: anywhere; }
@@ -280,7 +282,7 @@ button:disabled { cursor: default; }
 .previa-caixa { position: sticky; top: 64px; z-index: 3; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; background: var(--papel); border-bottom: 1px solid var(--linha); }
 .caixa-dobras { width: 100%; aspect-ratio: 10/7; background: url('/marca/caixa-dobras-mobile.webp') center top / 100% 1900% no-repeat; transition: background-position-y 550ms steps(18); }
 .caixa-dobras[data-aberta="true"] { background-position-y: 100%; }
-.previa-caixa .adesivo-ampliavel { aspect-ratio: 10/7; }
+.previa-caixa .foto-ampliavel { aspect-ratio: 10/7; }
 .previa-caixa figcaption { padding: 12px; color: var(--berinjela); font-weight: 700; }
 .sabores-escolhidos { margin-top: 4px; font-size: .875rem; font-weight: 400; color: var(--berinjela); overflow-wrap: anywhere; max-height: 6em; overflow-y: auto; }
 .encomendas { background: var(--berinjela); color: var(--massa); padding-block: 32px; }
@@ -367,9 +369,9 @@ button:disabled { cursor: default; }
   .abertura h1 { font-size: clamp(3.1rem, 5.4vw, 5.6rem); }
   .grade-sabores { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
   .receita { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 14px; gap: 16px; }
-  .receita-arte { position: relative; background: var(--massa); padding: 20px; }
-  .receita-arte .adesivo-ampliavel, .receita-arte .monograma { width: clamp(100px, 11vw, 145px); }
-  .receita-numero { position: absolute; bottom: 8px; right: 12px; }
+  .receita-arte:not(:has([data-foto])) { background: var(--massa); padding: 20px; }
+  .receita-arte .foto-ampliavel:not([data-foto]), .receita-arte .monograma { width: clamp(100px, 11vw, 145px); }
+  .receita-arte:has([data-foto]) .receita-numero { top: 15px; left: 16px; font-size: 1.5rem; }
   .capitulo { margin-top: 40px; }
   .montagem { grid-template-columns: 1fr 1fr; gap: clamp(28px,6vw,88px); }
   .encomendas-apresentacao { display: flex; align-items: end; justify-content: space-between; gap: 24px; }

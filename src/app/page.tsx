@@ -55,7 +55,7 @@ export default async function CardapioPage() {
   return (
     <>
       <a className="atalho-cardapio" href="#cardapio">Ir direto ao cardápio</a>
-      <Header temCombos={caixas.length > 0} />
+      <Header naLoja temCombos={caixas.length > 0} />
       <main className="loja">
         {destaque ? <DestaqueSemana sabor={destaque} /> : (
           <section className="abertura">
@@ -110,11 +110,10 @@ export default async function CardapioPage() {
           <section id="combos" className="relative secao combos">
             <TornEdge cor="var(--papel)" />
             <div className="miolo">
-              <p className="rubrica">Combos{caixas.length === 1 && caixas[0].caixa.numero !== "—" && ` · nº ${caixas[0].caixa.numero}`}</p>
               <h2 className="titulo-grande">Monte sua caixa</h2>
               {caixas.map(({ caixa, sabores }) => (
                 <section key={caixa.produtoId} className="mt-3 [&+section]:mt-12">
-                  <h3 className="font-bold">{caixa.nome}{caixas.length > 1 && caixa.numero !== "—" && ` · nº ${caixa.numero}`}</h3>
+                  {(caixas.length > 1 || caixa.produtoId === "natal-caixa") && <h3 className="font-bold">{caixa.nome}</h3>}
                   {caixa.ingredientes && <p>{caixa.ingredientes}</p>}
                   <SeletorBox caixa={caixa} sabores={sabores} />
                 </section>

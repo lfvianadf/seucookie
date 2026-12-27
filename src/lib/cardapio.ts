@@ -1,5 +1,18 @@
 import type { Receita } from "./site";
 
+// Vincular a edição ao arquivo deixa qualquer nova foto do CRM entrar automaticamente.
+const fotosNoPrato: Record<string, string> = {
+  "dff55b46-20d6-4d06-8867-80789422abc9.jpg": "/cardapio/nutella.webp",
+  "6fa87dad-5a5b-4769-a051-6266aab1ad8f.jpeg": "/cardapio/churros.webp",
+  "cb2422af-729d-474b-8a78-386c4829c72c.jpeg": "/cardapio/kinder-bueno.webp",
+};
+
+export function fotoDoCardapio(foto: string | undefined, alternativa: string, falha?: string) {
+  if (!foto || foto === falha) return alternativa;
+  const noPrato = fotosNoPrato[foto.slice(foto.lastIndexOf("/") + 1)];
+  return noPrato && noPrato !== falha ? noPrato : foto;
+}
+
 type Produto = {
   id: string;
   nome: string;
@@ -25,7 +38,7 @@ function paraReceita(produto: Produto): Receita {
   const estoque = ehCaixa || produto.codigo_natal ? undefined : produto.qtd_estoque ?? undefined;
   const foto = produto.foto_url?.trim();
   return {
-    numero: produto.numero_receita == null ? "—" : String(produto.numero_receita).padStart(2, "0"),
+    numero: ehCaixa || produto.numero_receita == null ? "—" : String(produto.numero_receita).padStart(2, "0"),
     nome: produto.nome,
     ingredientes: produto.descricao ?? "",
     preco: produto.preco,
