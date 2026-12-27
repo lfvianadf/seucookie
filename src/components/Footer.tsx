@@ -16,8 +16,9 @@ export function Footer({ corAnterior = "var(--massa)" }: FooterProps) {
           <Image
             src="/marca/logo-bege.webp"
             alt="Seu Cookie"
-            width={340}
-            height={280}
+            width={96}
+            height={79}
+            sizes="(min-width: 640px) 96px, 80px"
             className="h-auto w-20 shrink-0 sm:w-24"
           />
           <p className="max-w-xs font-corpo text-sm text-massa/80">
@@ -25,20 +26,20 @@ export function Footer({ corAnterior = "var(--massa)" }: FooterProps) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 font-corpo text-sm sm:items-end">
+        <div className="flex flex-col font-corpo text-sm sm:items-end">
           <a
             href={linkWhatsapp("Oi! Vim pelo site do seu cookie")}
-            className="-my-2 inline-block py-2 underline decoration-massa/50 underline-offset-4"
+            className="inline-flex min-h-11 items-center underline decoration-massa/60 underline-offset-4 hover:decoration-massa"
           >
-            whatsapp
+            WhatsApp
           </a>
           <a
             href={`https://instagram.com/${CONTATO.instagram}`}
-            className="-my-2 inline-block py-2 underline decoration-massa/50 underline-offset-4"
+            className="inline-flex min-h-11 items-center underline decoration-massa/60 underline-offset-4 hover:decoration-massa"
           >
             @{CONTATO.instagram}
           </a>
-          <span className="text-massa/80">{CONTATO.cidade}, RN</span>
+          <span className="mt-2 text-massa/90">{CONTATO.cidade}, RN</span>
         </div>
       </div>
     </footer>

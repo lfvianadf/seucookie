@@ -12,7 +12,8 @@ export function BotaoCarrinho() {
         event.currentTarget.focus();
         abrirCarrinho();
       }} aria-haspopup="dialog"
-      aria-label={`Abrir carrinho, ${quantidadeTotal} itens`} className="sacola">
+      data-com-itens={quantidadeTotal > 0 || undefined}
+      aria-label={`Abrir carrinho, ${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`} className="sacola">
       <IconeCesta className="size-5" />
       <span className="hidden sm:inline">Seu pedido</span>
       <ContadorQuantidade valor={quantidadeTotal} />

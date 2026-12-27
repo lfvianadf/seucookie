@@ -122,7 +122,7 @@ export default async function CardapioPage() {
           </section>
         )}
 
-        <section id="encomendas" className="relative encomendas" aria-labelledby="titulo-encomendas">
+        <section id="encomendas" className="relative secao encomendas" aria-labelledby="titulo-encomendas">
           <TornEdge cor={caixas.length ? "var(--massa)" : "var(--papel)"} />
           <div className="miolo encomendas-grade">
             <div className="encomendas-apresentacao">
@@ -140,32 +140,33 @@ export default async function CardapioPage() {
         <section className="relative bg-papel secao perguntas">
           <TornEdge cor="var(--berinjela)" />
           <div className="miolo">
-            <h2 className="font-titulo text-2xl text-berinjela">
-              como pedir seu cookie em Natal
-            </h2>
-            <dl className="mt-6 space-y-6 font-corpo">
+            <h2 className="titulo-grande">Como pedir seu cookie em Natal</h2>
+            <dl>
               <div>
                 <dt className="font-bold">Como comprar?</dt>
-                <dd className="mt-1 text-ameixa">
+                <dd>
                   Escolha os cookies, informe seu nome e WhatsApp e confirme o pedido no carrinho.
                   Na conversa, combine o pagamento e a entrega ou retirada.
                 </dd>
               </div>
               <div>
                 <dt className="font-bold">Tem entrega e retirada em Natal?</dt>
-                <dd className="mt-1 text-ameixa">
+                <dd>
                   Sim. Combine pelo WhatsApp a retirada em Natal ou a entrega
                   na região, confirmando seu endereço, taxa e horário.
                 </dd>
               </div>
               <div>
                 <dt className="font-bold">Posso encomendar para festas e presentes?</dt>
-                <dd className="mt-1 text-ameixa">
+                <dd>
                   Sim. Fale com a gente pelo WhatsApp para combinar quantidades,
                   sabores e a data da sua encomenda.
                 </dd>
               </div>
             </dl>
+            <a className="botao-principal voltar-cardapio" href="#cardapio">
+              Voltar ao cardápio <span aria-hidden="true">↑</span>
+            </a>
           </div>
         </section>
       </main>

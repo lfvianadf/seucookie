@@ -56,6 +56,7 @@ body {
 
 :root {
   --rosa: #ce5771;
+  --vinho: #771c36;
   --papel: #fbf5eb;
   --linha: #43303b36;
   --altura-cabecalho: 64px;
@@ -72,16 +73,26 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 .cabecalho .miolo { min-height: var(--altura-cabecalho); }
 .logo-cabecalho { width: 54px; height: 52px; object-fit: contain; }
 .cabecalho nav { font-size: .875rem; }
-.cabecalho nav a { display: inline-flex; min-height: 44px; align-items: center; }
-.cabecalho nav a:hover, .link-claro:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cabecalho nav a { position: relative; display: inline-flex; min-height: 44px; align-items: center; }
+.cabecalho nav a svg {
+  --rosa: #f3a7b6;
+  position: absolute; bottom: 3px; left: 0; width: 100%; height: 9px;
+  scale: 0 1; transform-origin: left; transition: scale .22s ease-out;
+}
+.cabecalho nav a[aria-current] svg, .cabecalho nav a:focus-visible svg { scale: 1; }
+@media (hover: hover) {
+  .cabecalho nav a:hover svg { scale: 1; }
+}
 .sacola, .botao-principal { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; background: var(--berinjela); color: var(--papel); font-weight: 700; }
-.sacola { border-radius: 30px; padding: 0 13px; }
+.sacola { border-radius: 30px; padding: 0 11px; }
+.sacola .contador { min-width: 22px; line-height: 22px; padding-inline: 4px; border-radius: 20px; transition: background-color .18s, color .18s; }
+.sacola[data-com-itens] .contador { background: var(--vinho); color: var(--papel); }
 .cabecalho :focus-visible, .abertura :focus-visible, footer :focus-visible { outline-color: var(--massa); }
 @media (max-width: 420px) {
   .cabecalho .miolo { gap: 6px; }
   .logo-cabecalho { width: 42px; height: 44px; }
   .cabecalho nav { gap: 6px; font-size: .75rem; }
-  .cabecalho .sacola { gap: 6px; padding-inline: 9px; }
+  .cabecalho .sacola { gap: 3px; padding-inline: 6px; }
 }
 .contador { font-variant-numeric: tabular-nums; }
 .botao-principal { padding: 12px 22px; border-radius: 4px; }
@@ -116,7 +127,6 @@ button:disabled { cursor: default; }
 .abertura-texto .botao-principal { margin-top: 20px; gap: 24px; }
 .abertura .botao-principal, .cabecalho .sacola { color: var(--berinjela); background: var(--massa); }
 .destaque {
-  --vinho: #771c36;
   background-color: color-mix(in srgb, var(--massa) 66%, transparent);
   overflow: clip;
 }
@@ -254,7 +264,7 @@ button:disabled { cursor: default; }
 }
 @keyframes servir-prato { from { translate: 8% 3%; rotate: 8deg; } }
 @keyframes servir-cookie { from { translate: 0 -6%; rotate: -14deg; scale: 1.07; } }
-.titulo-grande, .titulo-secao h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04; color: var(--berinjela); letter-spacing: -.035em; }
+.titulo-grande, .titulo-secao h2 { font-size: clamp(2.125rem, 4.5vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
 .titulo-secao { display: flex; align-items: center; gap: 24px; }
 .titulo-secao span { flex: 1; border-top: 1px solid var(--linha); }
 .capitulo { margin-top: 32px; }
@@ -278,17 +288,26 @@ button:disabled { cursor: default; }
 .passador { display: inline-flex; align-items: center; flex-shrink: 0; border: 1px solid var(--linha); border-radius: 24px; color: var(--berinjela); background: var(--papel); }
 .passador button { min-width: 44px; min-height: 44px; font-size: 1.3rem; font-weight: bold; }
 .passador button:disabled { opacity: .4; }
+:is(.receita-compra, .escolhas) .passador button:last-child {
+  display: grid; place-items: center; border-radius: 50%; background: var(--vinho); color: var(--papel);
+  font-size: 1.375rem; line-height: 1;
+}
+:is(.receita-compra, .escolhas) .passador button:last-child:enabled:hover { background: var(--berinjela); }
+:is(.receita-compra, .escolhas) .passador .contador { min-width: 26px; text-align: center; }
+.receita-compra .passador:has(button:only-of-type) { border-color: transparent; }
 .combos { background: var(--massa); }
-.combos h2 { margin-top: 9px; }
 .montagem { margin-top: 28px; display: grid; align-items: start; gap: 18px; }
-.previa-caixa { position: sticky; top: 64px; z-index: 3; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; background: var(--papel); border-bottom: 1px solid var(--linha); }
+.previa-caixa { position: sticky; top: var(--altura-cabecalho); z-index: 3; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(136px, 1fr); align-items: center; background: var(--papel); border-bottom: 1px solid var(--linha); }
 .caixa-dobras { width: 100%; aspect-ratio: 10/7; background: url('/marca/caixa-dobras-mobile.webp') center top / 100% 1900% no-repeat; transition: background-position-y 550ms steps(18); }
 .caixa-dobras[data-aberta="true"] { background-position-y: 100%; }
 .previa-caixa .foto-ampliavel { aspect-ratio: 10/7; }
-.previa-caixa figcaption { padding: 12px; color: var(--berinjela); font-weight: 700; }
-.sabores-escolhidos { margin-top: 4px; font-size: .875rem; font-weight: 400; color: var(--berinjela); overflow-wrap: anywhere; max-height: 6em; overflow-y: auto; }
-.encomendas { background: var(--berinjela); color: var(--massa); padding-block: 32px; }
-.encomendas-grade { display: grid; gap: 24px; max-width: 1056px; }
+.resumo-caixa { display: grid; gap: 5px 16px; padding: 12px; font-size: .875rem; line-height: 1.35; font-weight: 700; }
+.resumo-caixa strong { color: var(--vinho); white-space: nowrap; font: 400 clamp(1.25rem, 2vw, 1.625rem)/1.2 var(--font-titulo), serif; }
+.sabores-escolhidos { font-size: .8125rem; font-weight: 400; overflow-wrap: anywhere; max-height: 6em; overflow-y: auto; }
+.escolhas .botao-principal, .voltar-cardapio { background: var(--vinho); border-radius: 7px; min-height: 48px; }
+.escolhas .botao-principal:enabled:hover, .voltar-cardapio:hover { background: var(--berinjela); }
+.encomendas { background: var(--berinjela); color: var(--massa); }
+.encomendas-grade { display: grid; gap: clamp(24px, 3vw, 36px); }
 .encomendas-apresentacao p { max-width: 59ch; }
 .carrossel-encomendas { min-width: 0; }
 .caderno-encomendas {
@@ -334,18 +353,23 @@ button:disabled { cursor: default; }
 .foto-encomenda img { object-fit: cover; }
 .foto-encomenda[data-inteira] img { object-fit: contain; }
 .folha-encomenda figcaption { min-height: 10.5rem; padding-bottom: 16px; }
-.folha-encomenda h3 { font-family: var(--font-epoche), serif; font-size: clamp(1.5rem, 3.5vw, 2.8rem); line-height: 1.08; }
+.folha-encomenda h3 { font-family: var(--font-epoche), serif; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.08; }
 .folha-encomenda figcaption p { margin-top: 5px; max-width: 40ch; line-height: 26px; }
 .encomendas-controles, .encomendas-controles > div { display: flex; align-items: center; gap: 9px; }
 .encomendas-controles { justify-content: flex-end; margin-top: 20px; }
 .encomendas-controles button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #f3e5d369; border-radius: 50%; }
 .encomendas-controles button:hover { background: var(--massa); color: var(--berinjela); }
 .encomendas-controles > div span { min-width: 44px; text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.encomendas h2 { color: inherit; margin-bottom: 12px; font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+.encomendas h2 { margin-bottom: 12px; }
 .encomendas :focus-visible { outline-color: var(--massa); }
 .link-claro { display: inline-block; padding-block: 10px; margin-top: 10px; font-weight: bold; text-decoration: underline; text-underline-offset: 4px; }
-.perguntas dl { display: grid; gap: 22px; }
-.perguntas dl > div { margin: 0; }
+.perguntas dl { display: grid; gap: clamp(22px, 3vw, 32px); margin-block: clamp(24px, 3vw, 36px); }
+.perguntas dd { margin-top: 6px; color: #58454f; line-height: 1.55; }
+.voltar-cardapio { justify-content: center; gap: 16px; }
+.voltar-cardapio span { font-size: 1.25rem; line-height: 1; }
+@media (max-width: 520px) {
+  .voltar-cardapio { width: 100%; }
+}
 .painel-pedido { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: none; width: min(100%, 440px); max-width: 100%; background: var(--papel); color: var(--berinjela); }
 .painel-pedido::backdrop { background: #43303b85; }
 .painel-pedido button { min-height: 44px; min-width: 44px; }
@@ -376,8 +400,6 @@ button:disabled { cursor: default; }
   .receita-arte:has([data-foto]) .receita-numero { top: 15px; left: 16px; font-size: 1.5rem; }
   .capitulo { margin-top: 40px; }
   .montagem { grid-template-columns: 1fr 1fr; gap: clamp(28px,6vw,88px); }
-  .encomendas-apresentacao { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-  .encomendas-apresentacao .link-claro { flex-shrink: 0; }
   .folha-encomenda {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -390,9 +412,15 @@ button:disabled { cursor: default; }
   .foto-encomenda[data-inteira] { width: min(100%, 185.25px); }
   .caixa-dobras { background-image: url('/marca/caixa-dobras.webp'); }
   .previa-caixa { top: 95px; display: block; }
-  .previa-caixa figcaption { padding: 12px 16px; }
-  .encomendas { padding-block: 48px; }
+  .resumo-caixa { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 16px 20px; font-size: 1rem; }
+  .resumo-caixa strong { grid-column: 2; grid-row: 1; }
+  .sabores-escolhidos + strong { grid-row: 1 / 3; }
+  .resumo-caixa .sabores-escolhidos { grid-column: 1; font-size: .875rem; }
   .perguntas dl { grid-template-columns: repeat(3,1fr); }
+}
+@media (min-width: 940px) {
+  .encomendas-apresentacao { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+  .encomendas-apresentacao .link-claro { flex-shrink: 0; }
 }
 @media (max-height: 580px) { .previa-caixa { position: static; } }
 @keyframes entrar-pedido { from { transform: translateX(100%); } to { transform: none; } }
@@ -430,8 +458,11 @@ button:disabled { cursor: default; }
     --angulo-dobra: 255deg;
     clip-path: polygon(calc(100% - var(--ponta-folha)) 0, 100% 0, 100% 100%, calc(90% - var(--ponta-folha)) 100%);
   }
-  .passador button, button.botao-principal { transition: transform 120ms ease-out; }
+  .passador button, button.botao-principal, .voltar-cardapio { transition: transform 120ms ease-out, background-color .16s; }
   .passador button:enabled:active, button.botao-principal:enabled:active { transform: scale(.95); }
+  .receita-compra .passador button:first-child:not(:only-of-type) { animation: entrada-caixa .16s ease-out; }
+  .voltar-cardapio span { transition: translate .16s; }
+  .voltar-cardapio:hover span { translate: 0 -2px; }
   .painel-pedido[open] { animation: entrar-pedido 200ms ease-out; }
   .painel-pedido[open]::backdrop { animation: revelar-fundo 200ms ease-out; }
 }

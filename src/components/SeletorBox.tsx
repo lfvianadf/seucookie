@@ -67,7 +67,8 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
 
   const progresso = alvo == null
     ? `${total} ${total === 1 ? "escolhido" : "escolhidos"}`
-    : `${total} de ${alvo}${pronta ? " · caixa pronta" : ""}`;
+    : `${total} de ${alvo}${pronta ? " · Caixa pronta" : " cookies"}`;
+  const preco = formatarPreco(precoAtual);
 
   return (
     <div className="montagem">
@@ -80,12 +81,15 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
             aria-label={total > 0 ? "Embalagem aberta" : "Embalagem fechada"} />
         )}
         <figcaption>
-          <p role="status" aria-atomic="true">{adicionada ? "Caixa no carrinho" : progresso}</p>
-          {total > 0 && (
-            <p className="sabores-escolhidos">
-              {composicaoAtual.map((item) => `${item.quantidade}× ${item.nome}`).join(" · ")}
-            </p>
-          )}
+          <div className="resumo-caixa" role="status" aria-atomic="true">
+            <p>{adicionada ? "Caixa no carrinho" : progresso}</p>
+            {total > 0 && (
+              <p className="sabores-escolhidos">
+                {composicaoAtual.map((item) => `${item.quantidade}× ${item.nome}`).join(" · ")}
+              </p>
+            )}
+            {!adicionada && <strong><span className="sr-only">Valor da caixa </span>{preco}</strong>}
+          </div>
         </figcaption>
       </figure>
       <div className="escolhas">
@@ -150,7 +154,7 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
           disabled={!pronta}
           className="botao-principal mt-5 w-full justify-between"
         >
-          <span>Adicionar caixa</span> <strong>{formatarPreco(precoAtual)}</strong>
+          <span>Adicionar caixa</span> <strong>{preco}</strong>
         </button>
       </div>
     </div>
