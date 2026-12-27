@@ -119,7 +119,8 @@ export function CarrosselEncomendas() {
                 <p>{descricao}</p>
               </figcaption>
               <div className="foto-encomenda" data-inteira={arquivo === "potes-geoenge" || undefined}>
-                <Image src={`/encomendas/${arquivo}.webp`} alt={alt} fill sizes="(min-width: 701px) 247px, 200px" />
+                <Image src={`/encomendas/${arquivo}.webp`} alt={alt} width={arquivo === "potes-geoenge" ? 720 : 960}
+                  height={1280} className="absolute inset-0 size-full" sizes="(min-width: 701px) 247px, 200px" />
                 <Fita className="-top-3 left-1/2 z-10 -translate-x-1/2" rotate={-8} />
               </div>
             </figure>

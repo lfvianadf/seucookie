@@ -37,7 +37,7 @@ body {
   color: var(--berinjela);
   font-family: var(--font-corpo), sans-serif;
   /* grão de papel bem sutil, quase imperceptível */
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.26  0 0 0 0 0.19  0 0 0 0 0.23  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.26  0 0 0 0 0.19  0 0 0 0 0.23  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url%28%23n%29'/></svg>");
   background-repeat: repeat;
 }
 
@@ -472,4 +472,65 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .encomendas-pausa { display: none !important; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}
+
+
+/* A escolha fica no fluxo da página, inclusive quando o rodapé chega à tela. */
+.aviso-medicao {
+  position: sticky;
+  bottom: 0;
+  z-index: 45;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha);
+  background: var(--papel);
+  color: var(--berinjela);
+  box-shadow: 0 -4px 24px #2510150d;
+  font-size: 0.9375rem;
+}
+.aviso-medicao .miolo { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.escolha-medicao { display: flex; gap: 10px; }
+.escolha-medicao button {
+  flex: 1;
+  min-height: 44px;
+  padding-inline: 20px;
+  border: 1px solid var(--vinho);
+  border-radius: 24px;
+  color: var(--vinho);
+  font-weight: 700;
+}
+.escolha-medicao button:hover { background: var(--massa); }
+.detalhes-medicao { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.privacidade {
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
+  width: min(100% - 32px, 460px);
+  max-height: 90dvh;
+  background: var(--papel);
+  color: var(--berinjela);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+}
+.privacidade::backdrop { background: #23161c88; }
+.privacidade h2 { font: 1.875rem/1.2 var(--font-epoche), serif; }
+.privacidade p, .privacidade .escolha-medicao { margin-block: 14px; }
+.privacidade :focus-visible { outline-color: var(--berinjela); }
+html:has(.aviso-medicao) { scroll-padding-bottom: 100px; }
+@media (max-width: 720px) {
+  .aviso-medicao .miolo { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 0.875rem; }
+  .aviso-medicao .escolha-medicao { grid-column: 1 / -1; }
+  html:has(.aviso-medicao) { scroll-padding-bottom: 148px; }
+}
+
+/* Enquanto a escolha está visível, reservamos a faixa inferior para ela. */
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 559px) {
+  body:has(.aviso-medicao) .destaque .miolo {
+    min-height: calc(100svh - var(--altura-cabecalho) - 120px - env(safe-area-inset-bottom));
+    padding-block: 14px;
+    gap: 10px;
+  }
+  body:has(.aviso-medicao) .destaque-compra { margin-top: 14px; }
+  body:has(.aviso-medicao) .destaque-prato { max-width: max(168px, 100svh - 460px - env(safe-area-inset-bottom)); }
+}
+@media (max-width: 720px) and (max-height: 875px) {
+  body:has(.aviso-medicao) .destaque-link { display: none; }
 }

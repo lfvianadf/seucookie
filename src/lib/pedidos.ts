@@ -1,3 +1,4 @@
+import { medir } from "./metricas";
 import { supabase } from "./supabase";
 import type { ItemCarrinho } from "./site";
 
@@ -20,7 +21,7 @@ export async function criarPedido({ chave, nome, telefone, itens }: DadosCheckou
     return { erro: "Um item está sem vínculo com o cardápio. Atualize a página e adicione esse item novamente." };
   }
 
-  const envio = supabase.rpc("criar_pedido_site", {
+  const dados = {
     p_chave: chave,
     p_nome: nome.trim(),
     p_telefone: telefone,
@@ -33,7 +34,11 @@ export async function criarPedido({ chave, nome, telefone, itens }: DadosCheckou
         quantidade: sabor.quantidade,
       })),
     })),
-  });
+  };
+  const visita = medir({ tipo: "checkout" });
+  const envio = visita
+    ? supabase.rpc("criar_pedido_site_medido", { ...dados, p_visita: visita })
+    : supabase.rpc("criar_pedido_site", dados);
   if (typeof AbortSignal.timeout === "function") envio.abortSignal(AbortSignal.timeout(15000));
   const { data, error } = await envio;
 

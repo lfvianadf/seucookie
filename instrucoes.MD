@@ -22,8 +22,18 @@ Se o sabor fixado esgotar, entra o destaque automático. Se nenhum cookie com pr
 
 ## Finalização
 
-`src/components/CarrinhoPainel.tsx` pede nome e WhatsApp com DDD. `src/lib/pedidos.ts` envia os itens e as composições para a função `criar_pedido_site`. O contrato e as migrações ficam no projeto `seucookie-crm`, em `INTEGRACAO-CLIENTE-PEDIDO.md` e `supabase/migrations`.
+`src/components/CarrinhoPainel.tsx` pede nome e WhatsApp com DDD. `src/lib/pedidos.ts` usa `criar_pedido_site` sem medição. Se o visitante permitir a medição, `criar_pedido_site_medido` envia os mesmos itens e composições e inclui o contexto da visita. As duas funções chamam o mesmo checkout. O contrato e as migrações ficam no projeto `seucookie-crm`, em `INTEGRACAO-CLIENTE-PEDIDO.md` e `supabase/migrations`.
 
 O banco vincula o cliente pelo telefone e confere os produtos, preços e estoque na mesma transação. A compra entra em **Pedidos → Recebido** com origem **Site**. As opções natalinas são feitas sob demanda. A aba Encomendas do CRM é reservada a vendas com acerto.
 
 Aguarde o UUID confirmado para limpar o carrinho e abrir a conversa com o número do pedido. Em caso de falha de rede, mantenha os itens e a chave da tentativa. Reenviar os mesmos dados com a mesma chave evita uma segunda venda. O navegador não deve consultar dados de clientes nem inserir diretamente nas tabelas de pedidos.
+
+## Métricas e campanhas
+
+Abra [Loja → Métricas do site](https://admin.sigaseucookie.com.br/metricas) no CRM. Em **Criar link de campanha**, escolha canal e destino, preencha a campanha e identifique a publicação. Para comparar duas peças, mantenha o nome da campanha e mude a publicação. Use o link completo em cada anúncio. Os filtros passam a listar a campanha após a primeira visita medida.
+
+A loja só mede com permissão. A preferência pode ser alterada em **Privacidade** no rodapé. O código aleatório do navegador vale por 90 dias. Uma campanha diferente ou 30 minutos sem atividade iniciam outra visita. O painel identifica visitantes por navegador. Dispositivos diferentes podem contar a mesma pessoa mais de uma vez.
+
+A loja usa `utm_source`, `utm_medium`, `utm_campaign` e `utm_content`. Sem marcação, a origem pode vir da rede de referência. Uma referência social sozinha não comprova que o acesso foi pago. O CRM não reconstrói a origem das vendas anteriores à medição.
+
+A migração `20261227051445_metricas_site.sql` fica no CRM. Ela deve estar aplicada antes de publicar a coleta. Para validar sem gravar visitas ou pedidos reais, execute `node --test tests/*.test.mjs` aqui e o teste de checkout em memória no CRM.

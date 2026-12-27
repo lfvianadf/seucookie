@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { medir } from "@/lib/metricas";
 import { chaveProduto, type ComposicaoCaixa, type ItemCarrinho, type Receita } from "@/lib/site";
 
 const CHAVE_STORAGE = "seucookie:carrinho";
@@ -73,6 +74,7 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
 
   function adicionarSabor(receita: Receita) {
     const id = chaveProduto(receita);
+    medir({ tipo: "adicao", produto: id });
     setItens((atual) => {
       const existente = atual.find((item) => item.id === id);
       if (existente) {
@@ -102,7 +104,9 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
     composicao: ComposicaoCaixa[],
     precoFinal: number,
   ) {
-    const id = idDaCaixa(chaveProduto(caixa), composicao);
+    const produto = chaveProduto(caixa);
+    const id = idDaCaixa(produto, composicao);
+    medir({ tipo: "adicao", produto });
     setItens((atual) => {
       const existente = atual.find((item) => item.id === id);
       if (existente) {
@@ -131,6 +135,8 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
   }
 
   function alterarQuantidade(id: string, delta: number) {
+    const item = itens.find((item) => item.id === id);
+    if (delta > 0 && item) medir({ tipo: "adicao", produto: chaveProduto(item) });
     setItens((atual) =>
       atual
         .map((item) =>

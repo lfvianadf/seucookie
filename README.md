@@ -11,6 +11,8 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000). Veja como [conectar o cardápio ao CRM e fixar o destaque da semana](./instrucoes.MD#destaque-da-semana).
 
+Em [Métricas e campanhas](./instrucoes.MD#métricas-e-campanhas), veja como criar links no CRM e conferir a origem dos pedidos.
+
 ## Estrutura
 
 - `src/app/page.tsx` — destaque da semana, cardápio por capítulos, combos e encomendas
@@ -21,4 +23,4 @@ Abra [http://localhost:3000](http://localhost:3000). Veja como [conectar o card�
 
 ## Verificação
 
-Com Node 24, rode `node --test tests/*.test.mjs`, `npm run lint` e `npm run build`. Os testes de cardápio e destaque trabalham com produtos simulados e não fazem pedidos.
+Com Node 24, rode `node --test tests/*.test.mjs`, `npm run lint` e `npm run build`. Os testes de cardápio, destaque e métricas usam dados simulados. Nenhum deles envia pedidos à loja.

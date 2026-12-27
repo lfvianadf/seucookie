@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CONTATO, linkWhatsapp } from "@/lib/site";
+import { MetricasSite } from "./MetricasSite";
 import { TornEdge } from "./TornEdge";
 
 type FooterProps = {
@@ -39,6 +40,7 @@ export function Footer({ corAnterior = "var(--massa)" }: FooterProps) {
           >
             @{CONTATO.instagram}
           </a>
+          <MetricasSite />
           <span className="mt-2 text-massa/90">{CONTATO.cidade}, RN</span>
         </div>
       </div>
