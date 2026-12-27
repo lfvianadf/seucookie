@@ -61,6 +61,8 @@ body {
   --altura-cabecalho: 64px;
 }
 :focus-visible { outline: 3px solid var(--berinjela); outline-offset: 3px; }
+/* Ao usar Tab, o controle focado precisa aparecer imediatamente. */
+html:has(:focus-visible) { scroll-behavior: auto; }
 .miolo { width: min(100% - 40px, 1200px); margin-inline: auto; }
 .secao { padding-block: clamp(42px, 6vw, 84px); }
 #cardapio, #combos, #encomendas { scroll-margin-top: 78px; }
