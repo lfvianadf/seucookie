@@ -22,7 +22,7 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
         </h2>
         <TracoManuscrito className="ml-4 mt-1 h-3 w-32 sm:ml-10" />
         <p className="ml-4 mt-3 font-corpo text-ameixa sm:ml-10">
-          três sabores e uma caixa pra montar do seu jeito. o pedido é{" "}
+          confira o cardápio e faça seu pedido{" "}
           <Link
             href="/"
             className="font-bold text-berinjela underline decoration-rosa decoration-2 underline-offset-4"
@@ -42,29 +42,30 @@ export function ReceitasDestaque({ receitas }: ReceitasDestaqueProps) {
                   i % 2 === 0 ? "sm:pl-0" : "pl-6 sm:pl-10"
                 } ${esgotado ? "opacity-60" : ""}`}
               >
-                <div className="relative shrink-0">
+                <div className="relative w-16 shrink-0">
                   <FotoReceita
                     arte
-                    nome={receita.ehCaixa ? "Arte da caixa" : `Identidade de ${receita.nome}`}
+                    nome={receita.nome}
+                    foto={receita.foto}
                     src={receita.ehCaixa ? "/marca/caixa-vinho.webp" : adesivoDoSabor(receita.nome) ?? "/marca/logo.webp"}
                     className={`-rotate-2 ${esgotado ? "grayscale" : ""}`}
                   />
-                  <div className="absolute bottom-0 -right-3 hidden sm:block sm:-bottom-5 sm:-right-5">
+                  {receita.numero !== "—" && <div className="pointer-events-none absolute bottom-0 -right-3 hidden sm:block sm:-bottom-5 sm:-right-5">
                     <CarimboReceita numero={receita.numero} className="bg-papel" />
-                  </div>
+                  </div>}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <h3 className="font-titulo text-2xl text-berinjela sm:hidden">
+                    {receita.numero !== "—" && <span className="font-titulo text-2xl text-berinjela sm:hidden">
                       nº {receita.numero}
-                    </h3>
+                    </span>}
                     {receita.status && (
                       <SeloStatus variante="esgotado">{receita.status}</SeloStatus>
                     )}
                   </div>
-                  <span className="mt-1 block font-corpo text-xs font-bold uppercase tracking-wide text-ameixa">
+                  <h3 className="mt-1 block font-corpo text-xs font-bold uppercase tracking-wide text-ameixa">
                     {receita.nome}
-                  </span>
+                  </h3>
                   <p className="mt-1 font-corpo text-sm text-ameixa">
                     {receita.ingredientes}
                     {receita.peso ? ` · ${receita.peso}` : ""}

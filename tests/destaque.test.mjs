@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { destaqueDaSemana, rodizioDaSemana, SABORES_FALLBACK } from "../src/lib/site.ts";
+import { destaqueDaSemana, rodizioDaSemana } from "../src/lib/site.ts";
 
 const sabores = ["Nutella", "Churros", "Kinder Bueno"].map((nome, i) => ({
   nome, produtoId: `id-${i}`, numero: "04", ingredientes: "", preco: 12, estoque: 1,
@@ -39,9 +39,10 @@ test("preserva o sabor da semana com preço atualizado e substitui apenas se ele
   assert.equal(destaqueDaSemana(rodizio, undefined, "id-0"), rodizio.automatico);
 });
 
-test("não promove caixas, produtos sem preço ou indisponíveis nem o catálogo de contingência", () => {
+test("não promove caixas, produtos sem preço ou indisponíveis nem opções de Natal", () => {
   assert.equal(destaqueDaSemana(rodizioDaSemana([
-    ...SABORES_FALLBACK,
+    { ...sabores[0], produtoId: undefined },
+    { ...sabores[0], produtoId: "natal-cookietone-P-0" },
     { ...sabores[0], ehCaixa: true },
     { ...sabores[1], preco: 0 },
     { ...sabores[2], status: "esse acabou :(" },

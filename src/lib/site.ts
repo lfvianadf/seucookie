@@ -25,7 +25,7 @@ export type Receita = {
   estoque?: number;
   /** Capítulo/categoria do cardápio no Supabase — ausente cai na seção padrão "os sabores" */
   capitulo?: string;
-  /** uuid do produto no Supabase — ausente quando o dado vem do fallback local */
+  /** Referência do checkout do CRM (UUID ou código da opção de Natal) */
   produtoId?: string;
   /** Quanto esse cookie soma ao preço base quando entra numa box (normalmente 0) */
   acrescimoBox?: number;
@@ -41,7 +41,7 @@ const SEGUNDA_BASE = Date.parse("2020-01-06T00:00:00-03:00");
 export function rodizioDaSemana(sabores: Receita[], agora = Date.now()) {
   const semana = Math.floor((agora - SEGUNDA_BASE) / (7 * 24 * 60 * 60 * 1000));
   const disponiveis = sabores.filter((sabor) =>
-    sabor.produtoId && !sabor.ehCaixa && sabor.preco > 0 &&
+    sabor.produtoId && !sabor.produtoId.startsWith("natal-") && !sabor.ehCaixa && sabor.preco > 0 &&
     sabor.status !== "esse acabou :(" && (sabor.estoque == null || sabor.estoque > 0)
   );
   const automatico = disponiveis.length ? disponiveis.at(semana % disponiveis.length) : undefined;
@@ -69,9 +69,6 @@ export function agruparPorCapitulo(sabores: Receita[]) {
   return [...grupos.entries()].map(([titulo, receitas]) => ({ titulo, receitas }));
 }
 
-/** Usado só no fallback local (Supabase fora do ar) — mantém o comportamento fixo em 4. */
-export const QUANTIDADE_CAIXA_FALLBACK = 4;
-
 /** preco base + soma dos acréscimos de cada cookie escolhido × quantidade. */
 export function calcularPrecoBox(
   precoBase: number,
@@ -84,41 +81,6 @@ export function calcularPrecoBox(
   }, 0);
   return precoBase + acrescimos;
 }
-
-/** Usados só se a busca no Supabase falhar — ver src/lib/produtos.ts */
-export const SABORES_FALLBACK: Receita[] = [
-  {
-    numero: "01",
-    nome: "tradicional",
-    peso: "100g",
-    ingredientes: "recheio de nutella",
-    preco: 12.9,
-  },
-  {
-    numero: "02",
-    nome: "red velvet",
-    peso: "100g",
-    ingredientes: "recheio de chocolate branco",
-    preco: 12.9,
-  },
-  {
-    numero: "03",
-    nome: "churros",
-    peso: "100g",
-    ingredientes: "recheio de doce de leite e canela",
-    preco: 11.9,
-  },
-];
-
-export const CAIXA_FALLBACK: Receita = {
-  numero: "04",
-  nome: "box com 4 cookies",
-  peso: "60g cada",
-  ingredientes: "monte a sua caixa — escolha os 4 sabores",
-  preco: 32.9,
-  ehCaixa: true,
-  qtdCookiesBox: QUANTIDADE_CAIXA_FALLBACK,
-};
 
 export function formatarPreco(valor: number) {
   return valor.toLocaleString("pt-BR", {

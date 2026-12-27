@@ -14,13 +14,11 @@ Abra [http://localhost:3000](http://localhost:3000). Veja como [conectar o card�
 ## Estrutura
 
 - `src/app/page.tsx` — destaque da semana, cardápio por capítulos, combos e encomendas
-- `src/lib/produtos.ts` — preços, fotos e disponibilidade do cardápio do CRM
+- `src/lib/produtos.ts` e `src/lib/cardapio.ts` — leitura do CRM, disponibilidade, fotos e composição de cada caixa
 - `src/components/` — componentes visuais próprios (fita, carimbo de receita, flor prensada, selo de status)
-- `src/lib/site.ts` — rodízio semanal, contatos e dados de contingência
+- `src/lib/site.ts` — rodízio semanal, preços e contatos
 - `src/app/globals.css` — tokens de cor (`papel`, `berinjela`, `massa`, `rosa`, `salvia`, `ameixa`) e textura de papel
 
-## Pendências antes de publicar
+## Verificação
 
-- [ ] Trocar as fotos placeholder pelas fotos reais dos cookies (`next/image`)
-- [ ] Revisar as receitas de exemplo em `src/lib/site.ts` pelo cardápio real
-- [ ] Conferir o checklist da seção 10 do `claude.md`
+Com Node 24, rode `node --test tests/*.test.mjs`, `npm run lint` e `npm run build`. Os testes de cardápio e destaque trabalham com produtos simulados e não fazem pedidos.

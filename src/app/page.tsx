@@ -12,7 +12,8 @@ import { SeletorBox } from "@/components/SeletorBox";
 import { buscarCardapio, buscarDestaqueFixo } from "@/lib/produtos";
 import { agruparPorCapitulo, destaqueDaSemana, formatarPreco, linkWhatsapp, rodizioDaSemana } from "@/lib/site";
 
-export const revalidate = 60;
+// O controle “No site” do CRM vale já no próximo carregamento.
+export const revalidate = 0;
 
 const TITULO = "Cookies artesanais em Natal (RN)";
 const DESCRICAO =
@@ -36,10 +37,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CardapioPage() {
-  const [{ sabores, caixa, saboresDaCaixa }, fixo] = await Promise.all([
+  const [{ sabores, caixas }, fixo] = await Promise.all([
     buscarCardapio(),
     buscarDestaqueFixo(),
   ]);
+  const caixa = caixas.find(({ caixa }) => !caixa.status && caixa.produtoId !== "natal-caixa")?.caixa;
   const rodizio = rodizioDaSemana(sabores);
   // A venda de outro sabor não troca o destaque. Só o ID fica guardado, nunca o preço ou o estoque.
   const idDaSemana = rodizio.automatico && await unstable_cache(
@@ -53,7 +55,7 @@ export default async function CardapioPage() {
   return (
     <>
       <a className="atalho-cardapio" href="#cardapio">Ir direto ao cardápio</a>
-      <Header />
+      <Header temCombos={caixas.length > 0} />
       <main className="loja">
         {destaque ? <DestaqueSemana sabor={destaque} /> : (
           <section className="abertura">
@@ -61,8 +63,8 @@ export default async function CardapioPage() {
             <div className="miolo">
               <div className="abertura-texto">
                 <p className="rubrica">Feitos à mão em Natal, RN</p>
-                <h1>{caixa.status ? <>Cookies da<br />casa</> : <>Sua caixa,<br />seus sabores</>}</h1>
-                {caixa.status ? (
+                <h1>{!caixa ? <>Cookies da<br />casa</> : <>Sua caixa,<br />seus sabores</>}</h1>
+                {!caixa ? (
                   <p>Confira os cookies disponíveis na fornada de hoje.</p>
                 ) : (
                   <p>
@@ -70,8 +72,8 @@ export default async function CardapioPage() {
                     {caixa.produtoId && caixa.preco > 0 && <strong className="block mt-2 text-xl">A partir de {formatarPreco(caixa.preco)}</strong>}
                   </p>
                 )}
-                <a className="botao-principal" href={caixa.status ? "#cardapio" : "#combos"}>
-                  {caixa.status ? "Ver cardápio" : "Montar minha caixa"} <span aria-hidden="true">↓</span>
+                <a className="botao-principal" href={!caixa ? "#cardapio" : "#combos"}>
+                  {!caixa ? "Ver cardápio" : "Montar minha caixa"} <span aria-hidden="true">↓</span>
                 </a>
               </div>
               <div className="abertura-caixa">
@@ -86,6 +88,15 @@ export default async function CardapioPage() {
           <TornEdge cor={destaque ? "var(--massa)" : "var(--berinjela)"} />
           <div className="miolo">
             <div className="titulo-secao"><h2>O cardápio</h2><span aria-hidden="true" /></div>
+            {!capitulos.length && !caixas.length && (
+              <p className="mt-6">
+                O cardápio está indisponível no momento.{" "}
+                <a className="underline underline-offset-4" href={linkWhatsapp("Oi! Quais cookies estão disponíveis hoje?")}>
+                  Consultar sabores pelo WhatsApp
+                </a>
+              </p>
+            )}
+            {!capitulos.length && caixas.length > 0 && <a className="link-claro" href="#combos">Ver caixas disponíveis ↓</a>}
             {capitulos.map((capitulo) => (
               <section className="capitulo" key={capitulo.titulo} aria-label={capitulo.titulo}>
                 <h3 className="rubrica">{capitulo.titulo}</h3>
@@ -95,19 +106,25 @@ export default async function CardapioPage() {
           </div>
         </section>
 
-        <section id="combos" className="relative secao combos">
-          <TornEdge cor="var(--papel)" />
-          <div className="miolo">
-            <p className="rubrica">Combos{caixa.numero !== "—" && ` · nº ${caixa.numero}`}</p>
-            <h2 className="titulo-grande">Monte sua caixa</h2>
-            <h3 className="mt-3 font-bold">{caixa.nome}</h3>
-            <p className="mb-7">{caixa.ingredientes}{caixa.peso && ` · ${caixa.peso}`}</p>
-            <SeletorBox caixa={caixa} sabores={saboresDaCaixa} />
-          </div>
-        </section>
+        {caixas.length > 0 && (
+          <section id="combos" className="relative secao combos">
+            <TornEdge cor="var(--papel)" />
+            <div className="miolo">
+              <p className="rubrica">Combos{caixas.length === 1 && caixas[0].caixa.numero !== "—" && ` · nº ${caixas[0].caixa.numero}`}</p>
+              <h2 className="titulo-grande">Monte sua caixa</h2>
+              {caixas.map(({ caixa, sabores }) => (
+                <section key={caixa.produtoId} className="mt-3 [&+section]:mt-12">
+                  <h3 className="font-bold">{caixa.nome}{caixas.length > 1 && caixa.numero !== "—" && ` · nº ${caixa.numero}`}</h3>
+                  {caixa.ingredientes && <p>{caixa.ingredientes}</p>}
+                  <SeletorBox caixa={caixa} sabores={sabores} />
+                </section>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section id="encomendas" className="relative encomendas" aria-labelledby="titulo-encomendas">
-          <TornEdge cor="var(--massa)" />
+          <TornEdge cor={caixas.length ? "var(--massa)" : "var(--papel)"} />
           <div className="miolo encomendas-grade">
             <div className="encomendas-apresentacao">
               <div>

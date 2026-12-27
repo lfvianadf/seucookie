@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { FotoProduto } from "./FotoProduto";
 
 type FotoReceitaProps = {
   className?: string;
   sizes?: string;
   src: string;
+  foto?: string;
   nome?: string;
   videoSrc?: string;
   poster?: string;
@@ -18,11 +20,15 @@ export function FotoReceita({
   className = "",
   sizes = "4rem",
   src,
+  foto,
   nome = "Cookie recém-feito, recheio derretendo",
   videoSrc,
   poster,
   arte = false,
 }: FotoReceitaProps) {
+  const [erroFoto, setErroFoto] = useState<string>();
+  const imagem = foto && foto !== erroFoto ? foto : src;
+  const aoFalhar = imagem !== src ? () => setErroFoto(foto) : undefined;
   const [aberta, setAberta] = useState(false);
   const [reproduzir, setReproduzir] = useState(false);
   const [erroVideo, setErroVideo] = useState(false);
@@ -50,11 +56,15 @@ export function FotoReceita({
           setReproduzir(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           setAberta(true);
         }}
-        aria-label={videoSrc ? `Ver ${nome} por dentro` : arte ? `Ampliar ${nome}` : "Ver foto em tela cheia"}
+        aria-label={videoSrc ? `Ver ${nome} por dentro` : `Ampliar foto de ${nome}`}
         aria-haspopup="dialog"
         className={`${arte ? "adesivo-ampliavel" : "borda-picote"} relative aspect-square w-16 shrink-0 overflow-hidden bg-massa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rosa ${className}`}
       >
-        <Image src={src} alt="" fill sizes={sizes} className={arte ? "object-contain" : "object-cover"} />
+        {arte ? (
+          <FotoProduto src={imagem} alt="" sizes={sizes} onError={aoFalhar} />
+        ) : (
+          <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
+        )}
         {videoSrc && (
           <span className="absolute bottom-4 left-4 rounded-sm bg-papel px-4 py-2 font-manuscrita text-2xl text-berinjela shadow-sm">
             ver por dentro ↗
@@ -121,7 +131,7 @@ export function FotoReceita({
           ) : (
             <>
               <div className="relative aspect-square w-full">
-                <Image src={src} alt={nome} fill sizes="(min-width: 640px) 32rem, 100vw" className={arte ? "object-contain" : "object-cover"} />
+                <Image src={imagem} alt={nome} fill sizes="(min-width: 640px) 32rem, 100vw" className="object-contain" onError={aoFalhar} />
               </div>
               {erroVideo && (
                 <p role="status" className="px-5 py-4 font-corpo text-sm text-ameixa">

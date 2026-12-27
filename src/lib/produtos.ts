@@ -1,60 +1,5 @@
 import { supabase } from "./supabase";
-import { CAIXA_FALLBACK, SABORES_FALLBACK, type Receita } from "./site";
-
-export type ProdutoSupabase = {
-  id: string;
-  nome: string;
-  numero_receita: number | null;
-  descricao: string | null;
-  preco: number;
-  capitulo: string | null;
-  foto_url: string | null;
-  qtd_estoque: number | null;
-  disponivel: boolean;
-  tipo_produto: "cookie" | "box";
-  qtd_cookies_box: number | null;
-  acrescimo_box: number | string | null;
-};
-
-function paraReceita(produto: ProdutoSupabase): Receita {
-  // a box não tem estoque próprio (qtd_estoque nela é sempre 0/irrelevante) —
-  // a disponibilidade dela já vem pronta e calculada no campo `disponivel`.
-  const esgotado =
-    produto.tipo_produto === "box"
-      ? produto.disponivel === false
-      : produto.qtd_estoque === 0 || produto.disponivel === false;
-
-  return {
-    numero:
-      produto.numero_receita != null
-        ? String(produto.numero_receita).padStart(2, "0")
-        : "—",
-    nome: produto.nome,
-    ingredientes: produto.descricao ?? "",
-    preco: produto.preco,
-    ehCaixa: produto.tipo_produto === "box",
-    foto: produto.foto_url ?? undefined,
-    status: esgotado ? "esse acabou :(" : undefined,
-    estoque:
-      produto.tipo_produto === "box"
-        ? undefined
-        : esgotado
-          ? 0
-          : produto.qtd_estoque ?? undefined,
-    capitulo: produto.capitulo ?? undefined,
-    produtoId: produto.id,
-    acrescimoBox: produto.acrescimo_box != null ? Number(produto.acrescimo_box) : undefined,
-    qtdCookiesBox: produto.tipo_produto === "box" ? produto.qtd_cookies_box ?? null : undefined,
-  };
-}
-
-export type Cardapio = {
-  /** Todos os cookies — usado na listagem "os sabores" / por capítulo. */
-  sabores: Receita[];
-  caixa: Receita;
-  /** Só os cookies liberados pra essa caixa (produto_box_itens). */
-  saboresDaCaixa: Receita[];
-};
+import { montarCardapio } from "./cardapio";
 
 export async function buscarDestaqueFixo(): Promise<string | null> {
   const { data, error } = await supabase.from("destaque_site").select("produto_id").maybeSingle();
@@ -62,48 +7,17 @@ export async function buscarDestaqueFixo(): Promise<string | null> {
   return data?.produto_id ?? null;
 }
 
-/**
- * Busca o cardápio no Supabase. Se a consulta falhar, usa o
- * fallback local (src/lib/site.ts) — a loja nunca fica com tela em branco
- * por causa de uma instabilidade do banco.
- */
-export async function buscarCardapio(): Promise<Cardapio> {
-  try {
-    const { data, error } = await supabase
-      .from("produtos")
-      .select(
-        "id, nome, numero_receita, descricao, preco, capitulo, foto_url, qtd_estoque, disponivel, tipo_produto, qtd_cookies_box, acrescimo_box",
-      )
-      .is("codigo_natal", null)
-      .order("numero_receita", { ascending: true });
+export async function buscarCardapio() {
+  const { data, error } = await supabase
+    .from("produtos")
+    .select(`
+      id, nome, numero_receita, descricao, preco, capitulo, foto_url, qtd_estoque,
+      disponivel, arquivado, canal, codigo_natal, tipo_produto, qtd_cookies_box, acrescimo_box,
+      produto_box_itens!produto_box_itens_box_id_fkey(cookie_id)
+    `)
+    .order("numero_receita")
+    .order("nome");
 
-    if (error) throw error;
-    const sabores = data.filter((p) => p.tipo_produto === "cookie").map(paraReceita);
-    const caixaProduto = data.find((p) => p.tipo_produto === "box");
-    if (!caixaProduto) {
-      return { sabores, caixa: { ...CAIXA_FALLBACK, status: "esse acabou :(" }, saboresDaCaixa: [] };
-    }
-
-    const { data: itensBox, error: itensBoxError } = await supabase
-      .from("produto_box_itens")
-      .select("cookie_id")
-      .eq("box_id", caixaProduto.id);
-
-    if (itensBoxError) console.error("Falha ao consultar sabores da caixa:", itensBoxError.code);
-
-    const idsPermitidos = new Set((itensBox ?? []).map((item) => item.cookie_id));
-    const saboresDaCaixa = sabores.filter((sabor) => idsPermitidos.has(sabor.produtoId));
-    const caixa = paraReceita(caixaProduto);
-    const estoque = saboresDaCaixa.reduce((soma, sabor) => soma + (sabor.estoque ?? Infinity), 0);
-    if (estoque < (caixa.qtdCookiesBox ?? 1)) caixa.status = "esse acabou :(";
-
-    return { sabores, caixa, saboresDaCaixa };
-  } catch (err) {
-    console.error("Falha ao buscar cardápio no Supabase, usando fallback local:", err);
-    return {
-      sabores: SABORES_FALLBACK,
-      caixa: CAIXA_FALLBACK,
-      saboresDaCaixa: SABORES_FALLBACK,
-    };
-  }
+  if (error) console.error("Falha ao consultar o cardápio:", error.code);
+  return montarCardapio(data ?? []);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FotoReceita } from "./FotoReceita";
 import { ContadorQuantidade } from "./ContadorQuantidade";
 import { useCarrinho } from "@/context/CarrinhoContext";
 import {
@@ -71,8 +72,13 @@ export function SeletorBox({ caixa, sabores }: SeletorBoxProps) {
   return (
     <div className="montagem">
       <figure className="previa-caixa">
-        <div className="caixa-dobras" data-aberta={total > 0} role="img"
-          aria-label={total > 0 ? "Embalagem aberta" : "Embalagem fechada"} />
+        {caixa.produtoId === "natal-caixa" ? (
+          <FotoReceita arte nome={caixa.nome} foto={caixa.foto} src="/natal/caixa-natalina-inteira.webp"
+            sizes="(min-width: 1250px) 560px, 50vw" />
+        ) : (
+          <div className="caixa-dobras" data-aberta={total > 0} role="img"
+            aria-label={total > 0 ? "Embalagem aberta" : "Embalagem fechada"} />
+        )}
         <figcaption>
           <p role="status" aria-atomic="true">{adicionada ? "Caixa no carrinho" : progresso}</p>
           {total > 0 && (

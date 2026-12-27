@@ -7,7 +7,8 @@ import { ComoLevar } from "@/components/ComoLevar";
 import { Footer } from "@/components/Footer";
 import { buscarCardapio } from "@/lib/produtos";
 
-export const revalidate = 60;
+// O controle “No site” do CRM vale já no próximo carregamento.
+export const revalidate = 0;
 
 const TITULO = "conheça o seu cookie";
 const DESCRICAO =
@@ -31,15 +32,15 @@ export const metadata: Metadata = {
 };
 
 export default async function ConhecaPage() {
-  const { sabores, caixa } = await buscarCardapio();
+  const { sabores, caixas } = await buscarCardapio();
 
   return (
     <>
-      <Header />
+      <Header temCombos={caixas.length > 0} />
       <main>
         <Hero />
         <NossaHistoria />
-        <ReceitasDestaque receitas={[...sabores, caixa]} />
+        <ReceitasDestaque receitas={[...sabores, ...caixas.map(({ caixa }) => caixa)]} />
         <ComoLevar />
       </main>
       <Footer />

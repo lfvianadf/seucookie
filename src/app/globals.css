@@ -108,7 +108,7 @@ button:disabled { cursor: default; }
 }
 .abertura .rubrica { color: var(--massa); }
 .rubrica { font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--berinjela); }
-.abertura h1, .titulo-grande, .titulo-secao h2, .receita h3 { font-family: var(--font-epoche), serif; font-weight: 400; }
+.abertura h1, .titulo-grande, .titulo-secao h2, .receita h4 { font-family: var(--font-epoche), serif; font-weight: 400; }
 .abertura h1 { color: var(--massa); font-size: clamp(2rem, 10.5vw, 4.15rem); line-height: .98; letter-spacing: -.045em; margin: 14px 0; }
 .abertura-texto > p:not(.rubrica) { max-width: 35ch; font-size: 1rem; }
 .abertura-texto .botao-principal { margin-top: 20px; gap: 24px; }
@@ -261,21 +261,26 @@ button:disabled { cursor: default; }
 .receita { display: grid; grid-template-columns: clamp(70px, 21vw, 100px) 1fr; align-items: start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--linha); }
 .receita-arte { display: grid; justify-items: center; align-content: center; gap: 6px; }
 .adesivo-ampliavel { display: block; width: 100%; background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .adesivo-ampliavel img { transition: scale .2s ease; }
+  .adesivo-ampliavel:hover img { scale: 1.025; }
+}
 .receita-numero { font-family: var(--font-caveat), cursive; font-size: 1.2rem; color: var(--ameixa); }
 .monograma { display: grid; place-items: center; aspect-ratio: 1; width: 100%; background: var(--massa); color: var(--berinjela); font: 3rem var(--font-epoche), serif; border-radius: 50%; }
 .receita-texto { display: flex; flex-direction: column; min-width: 0; height: 100%; }
-.receita h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.13; overflow-wrap: anywhere; }
-.receita-texto > p { margin: 7px 0 14px; line-height: 1.45; color: var(--ameixa); font-size: .95rem; }
+.receita h4 { font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.13; overflow-wrap: anywhere; }
+.receita-texto > p { margin: 7px 0 14px; line-height: 1.45; color: var(--berinjela); font-size: .95rem; }
 .receita-compra { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; color: var(--berinjela); }
 .passador { display: inline-flex; align-items: center; flex-shrink: 0; border: 1px solid var(--linha); border-radius: 24px; color: var(--berinjela); background: var(--papel); }
 .passador button { min-width: 44px; min-height: 44px; font-size: 1.3rem; font-weight: bold; }
 .passador button:disabled { opacity: .4; }
 .combos { background: var(--massa); }
 .combos h2 { margin-top: 9px; }
-.montagem { display: grid; align-items: start; gap: 18px; }
+.montagem { margin-top: 28px; display: grid; align-items: start; gap: 18px; }
 .previa-caixa { position: sticky; top: 64px; z-index: 3; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; background: var(--papel); border-bottom: 1px solid var(--linha); }
 .caixa-dobras { width: 100%; aspect-ratio: 10/7; background: url('/marca/caixa-dobras-mobile.webp') center top / 100% 1900% no-repeat; transition: background-position-y 550ms steps(18); }
 .caixa-dobras[data-aberta="true"] { background-position-y: 100%; }
+.previa-caixa .adesivo-ampliavel { aspect-ratio: 10/7; }
 .previa-caixa figcaption { padding: 12px; color: var(--berinjela); font-weight: 700; }
 .sabores-escolhidos { margin-top: 4px; font-size: .875rem; font-weight: 400; color: var(--berinjela); overflow-wrap: anywhere; max-height: 6em; overflow-y: auto; }
 .encomendas { background: var(--berinjela); color: var(--massa); padding-block: 32px; }

@@ -4,17 +4,21 @@ O site e o CRM usam o mesmo projeto Supabase. Defina `NEXT_PUBLIC_SUPABASE_URL` 
 
 ## Cardápio
 
-`src/lib/produtos.ts` lê os produtos disponíveis e os sabores permitidos nas caixas. A vitrine de Natal usa `codigo_natal` e os preços do CRM. Os demais itens usam o UUID do produto. O número da receita é apenas visual.
+A página inicial e `/conheca` consultam o CRM a cada carregamento. O controle **No site** exibe ou oculta o produto. Uma aba já aberta precisa ser recarregada. Só entram produtos não arquivados e liberados para varejo ou ambos os canais. Movimentações de estoque podem recalcular a disponibilidade. Para manter o produto oculto mesmo após uma movimentação, use **Arquivar** no CRM. Um sabor visível sem saldo aparece esgotado. Desativá-lo também o retira do destaque e das opções de caixa. Sem conexão com o CRM, a loja oferece contato pelo WhatsApp e não anuncia preços de exemplo.
+
+`src/lib/produtos.ts` consulta o catálogo e os vínculos das caixas juntos. `src/lib/cardapio.ts` monta as opções a partir dos dados públicos. Cada caixa tem seu próprio preço, quantidade, sabores permitidos e acréscimos. A montagem do combo regular conserva a animação da embalagem. A página Conheça usa a foto cadastrada. Os sabores com foto usam essa imagem no cardápio e na ampliação. Os adesivos são a alternativa para fotos ausentes ou que não carregam.
+
+A loja exibe as opções natalinas liberadas no CRM, sem ativar uma campanha fixa. São feitas sob demanda e ficam fora do destaque semanal. A caixa natalina precisa de pelo menos um sabor habilitado. Os códigos `natal-cookie-*` são exclusivos da composição e nunca aparecem como avulsos. O checkout usa `codigo_natal` para esses produtos e o UUID para os demais. O número da receita é apenas visual.
 
 ## Destaque da semana
 
-A abertura da página inicial alterna entre os cookies disponíveis na ordem do cardápio. A semana começa na segunda-feira à meia-noite em Natal (UTC−3). A página usa a revalidação de 60 segundos da loja. O cache semanal guarda só o UUID escolhido. O preço e o estoque continuam vindo do cardápio.
+A abertura da página inicial alterna entre os cookies disponíveis na ordem do cardápio. A semana começa na segunda-feira à meia-noite em Natal (UTC−3). O cache semanal guarda só o UUID escolhido. O preço e o estoque continuam vindo do cardápio.
 
-Em **CRM → Cardápio → Destaque da semana**, selecione um sabor e clique em **Salvar destaque**. Para desfazer, selecione **Rodízio automático** e salve. As mudanças entram na próxima atualização do site, sem nova implantação.
+Em **CRM → Cardápio → Destaque da semana**, selecione um sabor e clique em **Salvar destaque**. Para desfazer, selecione **Rodízio automático** e salve. As mudanças aparecem ao recarregar a página, sem nova implantação.
 
 A tabela `destaque_site`, criada pela migração `20261226160500_destaque_semana_site.sql` do CRM, guarda o UUID fixado em `produto_id`. O valor nulo ativa o rodízio. Se a consulta falhar ou o produto estiver indisponível, a loja mantém o rodízio.
 
-Se o sabor fixado esgotar, entra o destaque automático. Se nenhum cookie com preço e UUID estiver disponível, a loja volta à abertura da caixa. As chamadas e os recortes das fotos atuais ficam em `src/components/DestaqueSemana.tsx`. Novas fotos usam recorte circular e a descrição do CRM. Sem foto, aparece o adesivo do sabor ou a marca.
+Se o sabor fixado esgotar, entra o destaque automático. Se nenhum cookie com preço e UUID estiver disponível, a loja volta à abertura da caixa. O texto vem da descrição do CRM. Os recortes das fotos atuais ficam em `src/components/FotoProduto.tsx`. Novas fotos usam recorte circular no destaque. Sem foto, aparece o adesivo do sabor ou a marca.
 
 ## Finalização
 
