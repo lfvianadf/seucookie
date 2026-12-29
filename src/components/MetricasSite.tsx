@@ -72,7 +72,7 @@ export function MetricasSite() {
   const botoes = (
     <div className="escolha-medicao">
       <button type="button" onClick={() => escolher(false)}>Recusar</button>
-      <button type="button" onClick={() => escolher(true)}>Permitir</button>
+      <button type="button" onClick={() => escolher(true)}>Aceitar</button>
     </div>
   );
   return (
@@ -83,7 +83,7 @@ export function MetricasSite() {
         <aside aria-label="Preferências de privacidade" data-privacidade className="aviso-medicao">
           <div className="miolo">
             <button type="button" className="detalhes-medicao" aria-haspopup="dialog" onClick={() => dialogo.current?.showModal()}>
-              Podemos medir visitas, cliques e pedidos<span className="hidden md:inline"> para melhorar a loja</span>?{" "}
+              Usamos cookies e tecnologias semelhantes para entender como você navega e melhorar sua experiência na nossa loja.{" "}
               <span className="whitespace-nowrap underline underline-offset-2">Saiba mais</span>
             </button>
             {botoes}
@@ -91,7 +91,7 @@ export function MetricasSite() {
         </aside>, document.body)}
       <dialog ref={dialogo} data-privacidade aria-labelledby="privacidade-titulo" className="privacidade">
         <h2 id="privacidade-titulo">Privacidade</h2>
-        <p>Se você permitir, guardamos um código aleatório neste navegador por 90 dias para saber quantas pessoas voltam à loja.</p>
+        <p>Se você aceitar, guardamos um código aleatório neste navegador por 90 dias para saber quantas pessoas voltam à loja.</p>
         <p>Medimos páginas, rolagem, cliques, itens adicionados e a origem da visita. Vinculamos o pedido ao acesso para avaliar as campanhas. Nome, telefone e mensagens ficam fora das métricas.</p>
         <p>A limpeza dos registros de visita começa após 13 meses. Recusar interrompe a medição e remove o código deste navegador. Você pode mudar de ideia em Privacidade, no rodapé. O pedido funciona com qualquer escolha.</p>
         {opcao === "indisponivel" ? <p>Medição desativada neste navegador.</p> : <>
